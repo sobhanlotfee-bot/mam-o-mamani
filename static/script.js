@@ -3,13 +3,21 @@ const surpriseMessage = document.getElementById("surpriseMessage");
 const loveButton = document.getElementById("loveButton");
 const loveCount = document.getElementById("loveCount");
 const themeToggle = document.getElementById("themeToggle");
+const giftAudio = document.getElementById("giftAudio");
+const audioStatus = document.getElementById("audioStatus");
 const giftAudio = new Audio("/static/mom-song.mp3");
 const persianDigits = value => String(value).replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
 
 surpriseButton?.addEventListener("click", () => {
   if (!surpriseMessage || !surpriseButton) return;
-  giftAudio.currentTime = 0;
-  giftAudio.play().catch(() => {});
+  if (giftAudio) {
+    giftAudio.currentTime = 0;
+    giftAudio.play().then(() => {
+      if (audioStatus) audioStatus.textContent = "آهنگ در حال پخشه 💗";
+    }).catch(() => {
+      if (audioStatus) audioStatus.textContent = "برای پخش آهنگ، دکمه‌ی پخش پایین رو بزنید.";
+    });
+  }
   surpriseMessage.hidden = false;
   surpriseButton.textContent = "هدیه باز شد 💗";
   surpriseButton.disabled = true;
