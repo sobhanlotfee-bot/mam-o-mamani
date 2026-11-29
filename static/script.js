@@ -5,7 +5,6 @@ const loveCount = document.getElementById("loveCount");
 const themeToggle = document.getElementById("themeToggle");
 const giftAudio = document.getElementById("giftAudio");
 const audioStatus = document.getElementById("audioStatus");
-const giftAudio = new Audio("/static/mom-song.mp3");
 const persianDigits = value => String(value).replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
 
 surpriseButton?.addEventListener("click", () => {
