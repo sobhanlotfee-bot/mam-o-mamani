@@ -773,3 +773,63 @@ body:not(.dark) .magic-card button {
 body:not(.dark) .surprise-button {
   background:linear-gradient(115deg,#bd7896,#a17ba6 55%,#c88a9d);
 }
+
+
+/* Final calm palette: cohesive, soft blush with restrained variation */
+body:not(.dark) {
+  --bg:#f8eef1;
+  --paper:#fff8f8;
+  --ink:#594550;
+  --muted:#927d89;
+  --rose:#bd8298;
+  --deep:#805b70;
+  --line:#ead9df;
+  --soft:#f3e5e9;
+  background:#f8eef1 !important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%,rgba(226,183,197,.18),transparent 42%),
+    radial-gradient(ellipse at 88% 78%,rgba(216,198,219,.16),transparent 40%) !important;
+  background-attachment:fixed;
+}
+body:not(.dark) .ambient { opacity:.12 !important; }
+body:not(.dark) .site-header {
+  background:rgba(250,242,244,.94) !important;
+  border-color:#ead9df;
+  backdrop-filter:blur(10px);
+}
+body:not(.dark) .hero {
+  background:linear-gradient(135deg,#f2dfe5,#f5e8eb 58%,#eee5ef) !important;
+  border:1px solid #ead8e0;
+}
+body:not(.dark) .person-card,
+body:not(.dark) .reason-card,
+body:not(.dark) .mother-day-card,
+body:not(.dark) .fun-card,
+body:not(.dark) .letter-card {
+  background:#fff5f6 !important;
+  border-color:#ead9df !important;
+}
+body:not(.dark) .mom-card { background:#f7e5ea !important; }
+body:not(.dark) .grandma-card { background:#f0e8f2 !important; }
+body:not(.dark) .reason-card:nth-child(even),
+body:not(.dark) .mother-day-card:nth-child(even) { background:#f8eff1 !important; }
+body:not(.dark) .quote-section {
+  background:linear-gradient(120deg,#efdce3,#eee4ef) !important;
+  border-color:#e5d2dc !important;
+}
+body:not(.dark) .gift-card { background:#f3e8ef !important; }
+body:not(.dark) .closing-card { background:#f6e8eb !important; }
+body:not(.dark) .site-footer { background:#eee3eb !important; }
+body:not(.dark) .greeting-preview,
+body:not(.dark) .photo-frame { background:#f5e9ed !important; border-color:#e5d3dc !important; }
+body:not(.dark) .fun-card button,
+body:not(.dark) .upload-label,
+body:not(.dark) .magic-card button {
+  background:#f0e2e8 !important;
+  border-color:#e2cfd9 !important;
+  color:#76586b !important;
+}
+body:not(.dark) .surprise-button {
+  background:linear-gradient(120deg,#bd8298,#a987a8) !important;
+}
+body:not(.dark) .surprise-button:hover { background:#aa778f !important; }
