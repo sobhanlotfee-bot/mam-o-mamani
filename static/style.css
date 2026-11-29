@@ -627,3 +627,47 @@ body.dark .greeting-preview,body.dark .photo-frame,
 body.dark .fun-card button,body.dark .upload-label,body.dark .magic-card button {
   background:#503b50;border-color:#74536d;color:#f2cfe0;
 }
+
+
+/* A little more rosy: warmer pinks with soft berry accents */
+body:not(.dark) {
+  --bg:#f6dce8;
+  --paper:#fbe8f0;
+  --ink:#573246;
+  --muted:#80596f;
+  --rose:#c94f83;
+  --deep:#873b68;
+  --line:#e7b5cb;
+  --soft:#f2cddd;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(239,145,184,.34),transparent 36%),
+    radial-gradient(ellipse at 88% 22%,rgba(211,151,204,.27),transparent 34%),
+    linear-gradient(145deg,#f7dce8,#f2d9e8 52%,#f8e0df);
+}
+body:not(.dark) .site-header { background:rgba(248,222,235,.94); }
+body:not(.dark) .hero {
+  background:linear-gradient(130deg,#f4cbdc 0%,#f1d0e4 52%,#ead3ed 100%);
+}
+body:not(.dark) .person-card,
+body:not(.dark) .reason-card,
+body:not(.dark) .mother-day-card,
+body:not(.dark) .fun-card,
+body:not(.dark) .letter-card {
+  background:linear-gradient(145deg,#f9dce8,#f1d3e4 58%,#f5d9e8);
+  border-color:#e8b8ce;
+}
+body:not(.dark) .mom-card { background:linear-gradient(145deg,#f8d3e2,#edbfd4); }
+body:not(.dark) .grandma-card { background:linear-gradient(145deg,#f4d8e9,#e9d3ec); }
+body:not(.dark) .quote-section,
+body:not(.dark) .gift-card,
+body:not(.dark) .closing-card {
+  background:linear-gradient(120deg,#edbfd3,#e8c8e5 58%,#f3cbd6);
+  border-color:#dfa9c2;
+}
+body:not(.dark) .site-footer { background:linear-gradient(110deg,#e9bfd2,#e3c5e7,#f0c4d2); }
+body:not(.dark) .fun-card button,
+body:not(.dark) .upload-label,
+body:not(.dark) .magic-card button {
+  background:#edc4d8;border-color:#d99ab9;color:#713653;
+}
+body:not(.dark) .surprise-button { background:linear-gradient(120deg,#c94f83,#98518f); }
