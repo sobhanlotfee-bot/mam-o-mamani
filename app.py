@@ -94,7 +94,7 @@ def ask_stage(chat_id, stage, message_id=None):
     challenge_state[chat_id] = stage
     if stage == 1:
         text = (
-            "🌍 اطلاعات عمومی\\n\\n"
+            "🌍 اطلاعات عمومی\n\n"
             "نماد شیمیایی Au مربوط به کدام عنصر است؟"
         )
         keyboard = [
@@ -103,7 +103,7 @@ def ask_stage(chat_id, stage, message_id=None):
         ]
     elif stage == 2:
         text = (
-            "🧠 کمی دقت و فکر!\\n\\n"
+            "🧠 کمی دقت و فکر!\n\n"
             "در یک مسابقه، از نفر دوم سبقت می‌گیری. حالا در چه رتبه‌ای هستی؟"
         )
         keyboard = [
@@ -112,7 +112,7 @@ def ask_stage(chat_id, stage, message_id=None):
         ]
     elif stage == 3:
         text = (
-            "📜 تاریخ ایران\\n\\n"
+            "📜 تاریخ ایران\n\n"
             "فرمان مشروطیت در ایران در زمان کدام پادشاه قاجار صادر شد؟"
         )
         keyboard = [
@@ -121,7 +121,7 @@ def ask_stage(chat_id, stage, message_id=None):
         ]
     elif stage == 4:
         text = (
-            "🎂 یک سؤال درباره‌ی مامان و مامانی\\n\\n"
+            "🎂 یک سؤال درباره‌ی مامان و مامانی\n\n"
             "کدام گزینه تاریخ تولدشان را درست نشان می‌دهد؟"
         )
         keyboard = [
@@ -131,7 +131,7 @@ def ask_stage(chat_id, stage, message_id=None):
         ]
     else:
         text = (
-            "🔎 سؤال آخر؛ با دقت جواب بده!\\n\\n"
+            "🔎 سؤال آخر؛ با دقت جواب بده!\n\n"
             "روز تولد مامان ششم تیر و روز تولد مامانی بیستم تیر است. "
             "چند روز بین شماره‌ی روزهای تولدشان فاصله است؟"
         )
