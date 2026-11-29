@@ -103,8 +103,8 @@
         <h2>حاضرید هدیه‌مو باز کنید؟</h2>
         <p>این دکمه رو بزنید؛ یه پیام مخصوص فقط برای شما دوتاست.</p>
         <button class="surprise-button" id="surpriseButton" type="button">باز کردن هدیه <span>♡</span></button>
-        <audio class="gift-audio" id="giftAudio" controls autoplay preload="auto" aria-label="آهنگ هدیه"><source src="{{ url_for('static', filename='mom-song.mp3') }}" type="audio/mpeg">مرورگر شما از پخش صوت پشتیبانی نمی‌کند.</audio>
-        <p class="audio-status" id="audioStatus" aria-live="polite">آهنگ هنگام ورود خودکار شروع می‌شود؛ اگر مرورگر اجازه نداد، یک‌بار صفحه را لمس کنید. 💗</p>
+        <audio class="gift-audio" id="giftAudio" autoplay preload="auto" aria-label="آهنگ هدیه"><source src="{{ url_for('static', filename='mom-song.mp3') }}" type="audio/mpeg">مرورگر شما از پخش صوت پشتیبانی نمی‌کند.</audio>
+        <p class="audio-status" id="audioStatus" aria-live="polite" hidden></p>
         <div class="surprise-message" id="surpriseMessage" hidden>
           <div class="big-heart">💗</div>
           <h3>مامان و مامانیِ من!</h3>
@@ -173,6 +173,6 @@
     <strong>برای مامان و مامانی</strong>
     <span class="footer-heart" aria-hidden="true">♡</span>
   </footer>
-  <script src="{{ url_for('static', filename='script.js') }}?v=giftmusic3"></script>
+  <script src="{{ url_for('static', filename='script.js') }}?v=giftmusic4"></script>
 </body>
 </html>
