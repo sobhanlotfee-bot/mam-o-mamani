@@ -833,3 +833,99 @@ body:not(.dark) .surprise-button {
   background:linear-gradient(120deg,#bd8298,#a987a8) !important;
 }
 body:not(.dark) .surprise-button:hover { background:#aa778f !important; }
+
+
+/* Rose garden: polished, warm, softly colorful and balanced */
+body:not(.dark) {
+  --bg:#f4e5eb;
+  --paper:#fff1f4;
+  --ink:#503847;
+  --muted:#866b7b;
+  --rose:#bd6687;
+  --deep:#75445f;
+  --line:#e6c6d3;
+  --soft:#f3dce6;
+  background:
+    radial-gradient(ellipse at 12% 10%,rgba(226,166,190,.34),transparent 38%),
+    radial-gradient(ellipse at 88% 30%,rgba(198,174,211,.25),transparent 36%),
+    radial-gradient(ellipse at 55% 95%,rgba(239,190,171,.24),transparent 40%),
+    #f4e5eb !important;
+  color:var(--ink);
+}
+body:not(.dark) .site-header {
+  background:rgba(248,232,238,.93) !important;
+  border-color:#e7cbd6 !important;
+}
+body:not(.dark) .hero {
+  background:linear-gradient(130deg,#edcbd9 0%,#f1d9e3 48%,#e6d9eb 100%) !important;
+  border-bottom:1px solid #e6c6d3;
+}
+body:not(.dark) .hero:before,
+body:not(.dark) .hero:after { color:#b96b8b; opacity:.2; }
+body:not(.dark) .person-card {
+  background:linear-gradient(145deg,#f9e8ee,#f2dce6) !important;
+  border-color:#e5c4d2 !important;
+}
+body:not(.dark) .mom-card {
+  background:linear-gradient(145deg,#f7dce6,#edc5d5) !important;
+}
+body:not(.dark) .grandma-card {
+  background:linear-gradient(145deg,#eee0f0,#e4d5e9) !important;
+}
+body:not(.dark) .reason-card {
+  background:linear-gradient(145deg,#f9e9e9,#f4e1e8) !important;
+  border-color:#e8cbd5 !important;
+}
+body:not(.dark) .reason-card:nth-child(2) { background:linear-gradient(145deg,#f0e3ef,#e9dced) !important; }
+body:not(.dark) .reason-card:nth-child(3) { background:linear-gradient(145deg,#f8e6dc,#f3ddd8) !important; }
+body:not(.dark) .quote-section {
+  background:linear-gradient(110deg,#e9c5d4,#e4d2e8 55%,#f1d5d8) !important;
+  border-color:#dfbdce !important;
+}
+body:not(.dark) .letter-card {
+  background:linear-gradient(145deg,#fff1f1,#f8e8ed 65%,#f0e6f0) !important;
+  border-color:#e8cbd6 !important;
+}
+body:not(.dark) .gift-card {
+  background:linear-gradient(135deg,#f2dce8,#eadff0 55%,#f5e0dc) !important;
+  border-color:#dfc4d5 !important;
+}
+body:not(.dark) .surprise-message {
+  background:#fff0f3 !important;
+  border-color:#d9a8bd !important;
+}
+body:not(.dark) .closing {
+  background:radial-gradient(ellipse at center,#f0dce7 0%,transparent 72%);
+}
+body:not(.dark) .site-footer {
+  background:linear-gradient(110deg,#e6c9d8,#dfd2e7 55%,#efd2d2) !important;
+  border-top:1px solid #dfc3d2;
+}
+body:not(.dark) .primary-link {
+  background:#fff0f3 !important;
+  border-color:#e5c6d3 !important;
+}
+body:not(.dark) .theme-toggle {
+  background:#f6e5ec !important;
+  border-color:#e2c3d1 !important;
+}
+body:not(.dark) .surprise-button,
+body:not(.dark) .love-button {
+  background:linear-gradient(115deg,#b95f82,#93658f) !important;
+  color:#fff !important;
+  border:0 !important;
+}
+body:not(.dark) .surprise-button:hover,
+body:not(.dark) .love-button:hover { background:#985675 !important; }
+body:not(.dark) .greeting-preview,
+body:not(.dark) .photo-frame {
+  background:linear-gradient(135deg,#f4e0e9,#e9deee) !important;
+  border-color:#dfc3d2 !important;
+}
+body:not(.dark) .fun-card button,
+body:not(.dark) .upload-label,
+body:not(.dark) .magic-card button {
+  background:#eedce7 !important;
+  border-color:#dfc4d3 !important;
+  color:#704b65 !important;
+}
