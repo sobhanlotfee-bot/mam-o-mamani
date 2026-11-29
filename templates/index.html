@@ -154,15 +154,23 @@
     </section>
 
     <section class="closing">
-      <div class="closing-flower">🌸</div>
-      <h2>دنیا با شما دوتا قشنگ‌تره</h2>
-      <p>مرسی که مالِ منید...</p>
-      <button class="love-button" id="loveButton" type="button">یه قلب دیگه برای شما دوتا <span>♥</span></button>
-      <div class="love-count" id="loveCount" aria-live="polite">قلب‌های من: ۰</div>
+      <div class="closing-card">
+        <div class="closing-flower" aria-hidden="true">🌸</div>
+        <span class="closing-kicker">آخرِ این صفحه، کلی عشق جا مونده</span>
+        <h2>دنیا با شما دوتا قشنگ‌تره</h2>
+        <p>این سایت کوچولو تموم می‌شه، ولی دوست داشتن شما نه!</p>
+        <button class="love-button" id="loveButton" type="button">یه قلب دیگه برای شما دوتا <span>♥</span></button>
+        <div class="love-count" id="loveCount" aria-live="polite">قلب‌های من: ۰</div>
+        <div class="closing-sparkles" aria-hidden="true">✦　♡　✦</div>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer"><span>با عشقِ خودم ساختمش</span><strong>برای مامان و مامانی</strong><span>♡</span></footer>
+  <footer class="site-footer">
+    <span>با عشق ساخته شده</span>
+    <strong>برای مامان و مامانی</strong>
+    <span class="footer-heart" aria-hidden="true">♡</span>
+  </footer>
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
