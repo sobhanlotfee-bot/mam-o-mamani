@@ -63,11 +63,12 @@ function fullScreenHeartStorm() {
 // Cinematic scene reveals: each section enters gently from above as it comes into view.
 function enableCinematicReveals() {
   const targets = document.querySelectorAll(
-    "main > section, .section-heading, .person-card, .mother-day-card, .letter-card, .gift-card, .fun-card, .closing-card, .quote-section > *"
+    ".section-heading > *, .person-card > *, .mother-day-card > *, .letter-card > *, " +
+    ".gift-card > *, .fun-card > *, .closing-card > *, .quote-section > *, .mothers-day-note"
   );
   targets.forEach((node, index) => {
     node.classList.add("cinema-reveal");
-    node.style.setProperty("--cinema-delay", Math.min(index % 4, 3) * 95 + "ms");
+    node.style.setProperty("--cinema-delay", Math.min(index % 6, 5) * 115 + "ms");
   });
   if (!("IntersectionObserver" in window)) {
     targets.forEach(node => node.classList.add("cinema-visible"));
