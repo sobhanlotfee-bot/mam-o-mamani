@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff5f7">
-  <meta name="description" content="یک یادگاری کوچک و پر از عشق برای مامان و مامانی فاطمه">
+  <meta name="description" content="یک یادگاری کوچک و پر از عشق برای مامان و مامانی">
   <title>دو فرشته‌ی من | مامان و مامانی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   <header class="site-header">
     <a class="brand" href="#" aria-label="صفحه اصلی">♡ <span>دو فرشته‌ی من</span></a>
     <nav aria-label="ناوبری اصلی">
-      <a href="#about">برای شما</a><a href="#reasons">چرا دوستتون دارم</a><a href="#letter">نامه</a><a href="#magic">سورپرایزها</a>
+      <a href="#about">برای شما دوتا</a><a href="#reasons">چرا عاشقتونم</a><a href="#letter">نامه</a><a href="#magic-one">سورپرایزها</a>
     </nav>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر حالت رنگ">☾</button>
   </header>
@@ -25,35 +25,44 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-content">
-        <span class="eyebrow"><span class="tiny-heart">♥</span> یک هدیه‌ی کوچک، از یک قلب بزرگ</span>
+        <span class="eyebrow"><span class="tiny-heart">♥</span> یه هدیه‌ی کوچولو از ته قلبم</span>
         <div class="hero-flower" aria-hidden="true">💐</div>
         <h1>دو فرشته‌ی <em>من</em></h1>
-        <p class="hero-names">مامان <span>+</span> مامانی فاطمه</p>
+        <p class="hero-names">مامان <span>+</span> مامانی</p>
         <p class="hero-copy">بعضی عشق‌ها رو نمی‌شه با کلمه‌ها توضیح داد؛<br>فقط باید هر روز بابت بودنشون خدا رو شکر کرد.</p>
-        <a class="primary-link" href="#about">این هدیه رو ببینید <span>↓</span></a>
+        <a class="primary-link" href="#about">بیا هدیه‌مو ببین <span>↓</span></a>
       </div>
       <div class="hero-note"><span>با عشق ساخته شده</span><b>برای همیشه ♡</b></div>
       <div class="scroll-hint" aria-hidden="true">✦</div>
     </section>
 
     <section class="section about-section" id="about">
-      <div class="section-heading"><span class="eyebrow">دو قلب، یک دنیا عشق</span><h2>هر کدومتون، یه دنیای قشنگید</h2><p>این سایت برای یادآوری یه چیز ساده‌ست: چقدر برام ارزشمندید.</p></div>
+      <div class="section-heading"><span class="eyebrow">دو قلب، یک دنیا عشق</span><h2>شما دوتا دنیای منید</h2><p>این صفحه رو ساختم که بگم چقدررر دوستتون دارم!</p></div>
       <div class="people-grid">
         <article class="person-card mom-card">
-          <div class="person-art">🌷</div><span class="card-label">فرشته‌ی اول</span><h3>مامان جان</h3>
+          <div class="person-art">🌷</div><span class="card-label">مامانِ قشنگم</span><h3>مامان</h3>
           <p>ممنون برای قلب مهربونت، برای صبوری‌هات و برای تمام وقت‌هایی که با بودنت بهم آرامش دادی.</p>
           <span class="person-sign">دوستت دارم، مامان ♡</span>
         </article>
         <article class="person-card grandma-card">
-          <div class="person-art">🌼</div><span class="card-label">فرشته‌ی دوم</span><h3>مامانی فاطمه</h3>
+          <div class="person-art">🌼</div><span class="card-label">مامانیِ نازنینم</span><h3>مامانی</h3>
           <p>ممنون برای محبت شیرینت، دعاهای قشنگت و خاطره‌هایی که همیشه توی دلم می‌مونن.</p>
           <span class="person-sign">دوستت دارم، مامانی ♡</span>
         </article>
       </div>
     </section>
 
+    <section class="magic-strip" id="magic-one">
+      <div class="magic-strip-heading"><span>✨ چند تا سورپرایز بین راه</span><small>یه چیز بامزه رو امتحان کن!</small></div>
+      <div class="magic-grid">        <article class="magic-card"><span>💌</span><h3>پیام شانسی</h3><button data-action="message">برام پیام بیار</button><p id="magicMessage" class="magic-result">منتظر یه جمله‌ی قشنگ باشید...</p></article>
+        <article class="magic-card"><span>🌷</span><h3>گل مخصوص امروز</h3><button data-action="flower">گلمو ببینم</button><p id="flowerResult" class="magic-result">شاید امروز نوبت یه گل خاص باشه!</p></article>
+        <article class="magic-card"><span>☀️</span><h3>حال‌وهوای امروز</h3><button data-action="mood">حال خوب بگیر</button><p id="moodResult" class="magic-result">یه لبخند کوچولو؟</p></article>
+        <article class="magic-card"><span>🎀</span><h3>تعریف مخصوص شما</h3><button data-action="compliment">یه تعریف بشنو</button><p id="complimentResult" class="magic-result">شما بی‌نظیرید!</p></article>
+        <article class="magic-card"><span>🌈</span><h3>رنگ عشق</h3><button data-action="color">رنگ امروز</button><p id="colorResult" class="magic-result">هر رنگی با عشق قشنگه.</p></article></div>
+    </section>
+
     <section class="section reasons-section" id="reasons">
-      <div class="section-heading"><span class="eyebrow">از بین بی‌نهایت دلیل</span><h2>چرا این‌قدر دوستتون دارم؟</h2><p>سه تا دلیل کوچولو؛ برای عشقی که خیلی بزرگه.</p></div>
+      <div class="section-heading"><span class="eyebrow">از بین بی‌نهایت دلیل</span><h2>می‌دونید چرا انقدر دوستتون دارم؟</h2><p>سه تا از کلی دلیلِ دوست داشتنتون!</p></div>
       <div class="reason-grid">
         <article class="reason-card"><span>☀️</span><h3>آرامش</h3><p>کنار شما دنیا جای امن‌تر و قشنگ‌تریه.</p></article>
         <article class="reason-card"><span>🫶</span><h3>مهربونی</h3><p>محبتتون حتی توی ساده‌ترین کارها پیداست.</p></article>
@@ -61,76 +70,78 @@
       </div>
     </section>
 
+    <section class="magic-strip" id="magic-two">
+      <div class="magic-strip-heading"><span>✨ یه کم حال خوب</span><small>یه چیز بامزه رو امتحان کن!</small></div>
+      <div class="magic-grid">        <article class="magic-card"><span>🪄</span><h3>آرزو کن</h3><button data-action="wish">آرزوی قشنگ</button><p id="wishResult" class="magic-result">بهترین‌ها سهم دلتون.</p></article>
+        <article class="magic-card"><span>💖</span><h3>بارش قلب</h3><button data-action="rain">قلب ببارون</button><p class="magic-result">آسمون اینجا پر از عشقه!</p></article>
+        <article class="magic-card"><span>🎉</span><h3>جشن کوچولو</h3><button data-action="party">شروع جشن</button><p class="magic-result">امروز بهانه‌ی شادیه.</p></article>
+        <article class="magic-card"><span>🕰️</span><h3>ساعت مهربونی</h3><button data-action="clock">ساعت چنده؟</button><p id="clockResult" class="magic-result">زمانِ دوست داشتن، همیشه‌ست.</p></article>
+        <article class="magic-card"><span>📅</span><h3>تاریخ امروز</h3><button data-action="date">امروز چه روزیه؟</button><p id="dateResult" class="magic-result">یه روز قشنگ برای شما دوتا.</p></article></div>
+    </section>
+
     <section class="quote-section">
       <span class="quote-mark">“</span>
-      <p>خانه جایی‌ست که عشق شما در آن جریان دارد.</p>
+      <p>خونه با شما خونه‌ست؛ همین‌قدر ساده و قشنگ.</p>
       <span class="quote-caption">برای مامان و مامانی، با تمام قلبم</span>
+    </section>
+
+    <section class="magic-strip" id="magic-three">
+      <div class="magic-strip-heading"><span>✨ چیزای کوچولوی دوست‌داشتنی</span><small>یه چیز بامزه رو امتحان کن!</small></div>
+      <div class="magic-grid">        <article class="magic-card"><span>📝</span><h3>یادداشت عشق</h3><input id="noteInput" maxlength="90" placeholder="یه جمله بنویسید..."><button data-action="note">یادداشتمو ثبت کن</button><p id="noteResult" class="magic-result">یادداشت شما همین‌جا نمایش داده می‌شه.</p></article>
+        <article class="magic-card"><span>📋</span><h3>کپی پیام محبت</h3><button data-action="copy">کپی کن</button><p class="magic-result">یک پیام قشنگ برای فرستادن.</p></article>
+        <article class="magic-card"><span>🖨️</span><h3>چاپ نامه</h3><button data-action="print">چاپ نامه‌ی من</button><p class="magic-result">نامه‌تون رو می‌تونید یادگاری نگه دارید.</p></article>
+        <article class="magic-card"><span>🔗</span><h3>اشتراک‌گذاری سایت</h3><button data-action="share">به اشتراک بذار</button><p class="magic-result">این عشق رو با هم قسمت کنید.</p></article>
+        <article class="magic-card"><span>⬆️</span><h3>بازگشت به بالا</h3><button data-action="top">بریم اول صفحه</button><p class="magic-result">همیشه می‌شه از اول شروع کرد.</p></article></div>
     </section>
 
     <section class="section letter-section" id="letter">
       <div class="letter-card">
         <div class="letter-stamp">♡</div>
-        <span class="eyebrow">چند خط از ته قلبم</span>
-        <h2>مامان جان و مامانی عزیزم...</h2>
-        <p>شاید هیچ کلمه‌ای نتونه اندازه‌ی محبتی رو که به شما دارم بیان کنه. شما با مهربونی‌هاتون، با حرف‌هاتون و با بودنتون، دنیا رو برام قشنگ‌تر می‌کنید.</p>
-        <p>ممنونم برای همه‌ی لحظه‌هایی که کنارم بودید، برای دلگرمی‌هاتون و برای عشقی که همیشه بهم هدیه می‌دید.</p>
-        <p>امیدوارم همیشه دلتون شاد، لبتون خندون و روزهاتون پر از اتفاق‌های خوب باشه.</p>
-        <div class="letter-signature">با عشقِ بی‌پایان، از طرف من <span>♥</span></div>
+        <span class="eyebrow">یه حرفایی از ته دلم</span>
+        <h2>مامان و مامانی عزیزم...</h2>
+        <p>نمی‌دونید چقدر خوش‌شانسم که شما رو دارم. با خنده‌هاتون، مهربونی‌هاتون و حتی با یه نگاهتون، روزم قشنگ می‌شه.</p>
+        <p>مرسی که همیشه هوامو دارید و با بودنتون دلم قرصه. تک‌تک لحظه‌هام با شما برام عزیزه.</p>
+        <p>الهی همیشه بخندید، تنتون سالم باشه و دلتون هیچ‌وقت غصه نداشته باشه.</p>
+        <div class="letter-signature">از طرفِ من که خیلی دوستتون دارم <span>♥</span></div>
       </div>
+    </section>
+
+    <section class="magic-strip" id="magic-four">
+      <div class="magic-strip-heading"><span>✨ آخرین سورپرایزها</span><small>یه چیز بامزه رو امتحان کن!</small></div>
+      <div class="magic-grid">        <article class="magic-card"><span>🌙</span><h3>حالت آرامش</h3><button data-action="calm">آرامش روشن/خاموش</button><p class="magic-result">یه گوشه‌ی آروم برای نفس تازه کردن.</p></article>
+        <article class="magic-card"><span>🎲</span><h3>تاس خوش‌شانسی</h3><button data-action="dice">تاس بنداز</button><p id="diceResult" class="magic-result">شانس امروزتون چنده؟</p></article>
+        <article class="magic-card"><span>❓</span><h3>آزمون عشق</h3><button data-action="quiz">جواب رو ببین</button><p id="quizResult" class="magic-result">سؤال: چند نفر توی دنیا مثل شما هستن؟</p></article>
+        <article class="magic-card"><span>🌟</span><h3>ستاره‌ی آرزو</h3><button data-action="star">ستاره روشن کن</button><p id="starResult" class="magic-result">یه ستاره برای آرزوهاتون.</p></article>
+        <article class="magic-card"><span>💗</span><h3>شمارنده‌ی عشق</h3><button data-action="count">یه عشق اضافه کن</button><p id="countResult" class="magic-result">عشق: ۰</p></article></div>
     </section>
 
     <section class="surprise-section">
       <div class="gift-card">
         <div class="gift-icon" aria-hidden="true">🎁</div>
-        <span class="eyebrow">یه چیز کوچولو مونده...</span>
-        <h2>آماده‌ی سورپرایزید؟</h2>
-        <p>این دکمه رو بزنید؛ یه پیام مخصوص فقط برای شماست.</p>
+        <span class="eyebrow">هنوز یه سورپرایز دیگه مونده!</span>
+        <h2>حاضرید هدیه‌مو باز کنید؟</h2>
+        <p>این دکمه رو بزنید؛ یه پیام مخصوص فقط برای شما دوتاست.</p>
         <button class="surprise-button" id="surpriseButton" type="button">باز کردن هدیه <span>♡</span></button>
         <div class="surprise-message" id="surpriseMessage" hidden>
           <div class="big-heart">💗</div>
-          <h3>مامان و مامانی!</h3>
-          <p>شما دوتا از قشنگ‌ترین نعمت‌های زندگی من هستید. هیچ هدیه‌ای به اندازه‌ی لبخندتون خوشحالم نمی‌کنه. همیشه سالم و شاد باشید. دوستتون دارم، تا بی‌نهایت! 💐</p>
+          <h3>مامان و مامانیِ من!</h3>
+          <p>شما دوتا قشنگ‌ترین اتفاقای زندگی منید. فقط همیشه بخندید و سالم باشید؛ منم تا خودِ بی‌نهایت دوستتون دارم! 💐</p>
         </div>
       </div>
     </section>
 
 
-    <section class="magic-section" id="magic">
-      <div class="section-heading"><span class="eyebrow">گوشه‌ی جادویی سایت</span><h2>۲۰ سورپرایز کوچولو برای شما</h2><p>هر کدوم رو لمس کنید تا یه اتفاق قشنگ بیفته ✨</p></div>
-      <div class="magic-grid">
-        <article class="magic-card"><span>💌</span><h3>پیام شانسی</h3><button data-action="message">برام پیام بیار</button><p id="magicMessage" class="magic-result">منتظر یه جمله‌ی قشنگ باشید...</p></article>
-        <article class="magic-card"><span>🌷</span><h3>گل مخصوص امروز</h3><button data-action="flower">گلمو ببینم</button><p id="flowerResult" class="magic-result">شاید امروز نوبت یه گل خاص باشه!</p></article>
-        <article class="magic-card"><span>☀️</span><h3>حال‌وهوای امروز</h3><button data-action="mood">حال خوب بگیر</button><p id="moodResult" class="magic-result">یه لبخند کوچولو؟</p></article>
-        <article class="magic-card"><span>🎀</span><h3>تعریف مخصوص شما</h3><button data-action="compliment">یه تعریف بشنو</button><p id="complimentResult" class="magic-result">شما بی‌نظیرید!</p></article>
-        <article class="magic-card"><span>🌈</span><h3>رنگ عشق</h3><button data-action="color">رنگ امروز</button><p id="colorResult" class="magic-result">هر رنگی با عشق قشنگه.</p></article>
-        <article class="magic-card"><span>🪄</span><h3>آرزو کن</h3><button data-action="wish">آرزوی قشنگ</button><p id="wishResult" class="magic-result">بهترین‌ها سهم دلتون.</p></article>
-        <article class="magic-card"><span>💖</span><h3>بارش قلب</h3><button data-action="rain">قلب ببارون</button><p class="magic-result">آسمون اینجا پر از عشقه!</p></article>
-        <article class="magic-card"><span>🎉</span><h3>جشن کوچولو</h3><button data-action="party">شروع جشن</button><p class="magic-result">امروز بهانه‌ی شادیه.</p></article>
-        <article class="magic-card"><span>🕰️</span><h3>ساعت مهربونی</h3><button data-action="clock">ساعت چنده؟</button><p id="clockResult" class="magic-result">زمانِ دوست داشتن، همیشه‌ست.</p></article>
-        <article class="magic-card"><span>📅</span><h3>تاریخ امروز</h3><button data-action="date">امروز چه روزیه؟</button><p id="dateResult" class="magic-result">یه روز قشنگ برای شما.</p></article>
-        <article class="magic-card"><span>📝</span><h3>یادداشت عشق</h3><input id="noteInput" maxlength="90" placeholder="یه جمله بنویسید..."><button data-action="note">یادداشتمو ثبت کن</button><p id="noteResult" class="magic-result">یادداشت شما همین‌جا نمایش داده می‌شه.</p></article>
-        <article class="magic-card"><span>📋</span><h3>کپی پیام محبت</h3><button data-action="copy">کپی کن</button><p class="magic-result">یک پیام قشنگ برای فرستادن.</p></article>
-        <article class="magic-card"><span>🖨️</span><h3>چاپ نامه</h3><button data-action="print">چاپ نامه‌ی من</button><p class="magic-result">نامه‌تون رو می‌تونید یادگاری نگه دارید.</p></article>
-        <article class="magic-card"><span>🔗</span><h3>اشتراک‌گذاری سایت</h3><button data-action="share">به اشتراک بذار</button><p class="magic-result">این عشق رو با هم قسمت کنید.</p></article>
-        <article class="magic-card"><span>⬆️</span><h3>بازگشت به بالا</h3><button data-action="top">بریم اول صفحه</button><p class="magic-result">همیشه می‌شه از اول شروع کرد.</p></article>
-        <article class="magic-card"><span>🌙</span><h3>حالت آرامش</h3><button data-action="calm">آرامش روشن/خاموش</button><p class="magic-result">یه گوشه‌ی آروم برای نفس تازه کردن.</p></article>
-        <article class="magic-card"><span>🎲</span><h3>تاس خوش‌شانسی</h3><button data-action="dice">تاس بنداز</button><p id="diceResult" class="magic-result">شانس امروزتون چنده؟</p></article>
-        <article class="magic-card"><span>❓</span><h3>آزمون عشق</h3><button data-action="quiz">جواب رو ببین</button><p id="quizResult" class="magic-result">سؤال: چند نفر توی دنیا مثل شما هستن؟</p></article>
-        <article class="magic-card"><span>🌟</span><h3>ستاره‌ی آرزو</h3><button data-action="star">ستاره روشن کن</button><p id="starResult" class="magic-result">یه ستاره برای آرزوهاتون.</p></article>
-        <article class="magic-card"><span>💗</span><h3>شمارنده‌ی عشق</h3><button data-action="count">یه عشق اضافه کن</button><p id="countResult" class="magic-result">عشق: ۰</p></article>
-      </div>
-    </section>
 
     <section class="closing">
       <div class="closing-flower">🌸</div>
-      <h2>دنیا با شما قشنگ‌تره</h2>
-      <p>ممنون که هستید...</p>
-      <button class="love-button" id="loveButton" type="button">یه قلب دیگه برای شما <span>♥</span></button>
+      <h2>دنیا با شما دوتا قشنگ‌تره</h2>
+      <p>مرسی که مالِ منید...</p>
+      <button class="love-button" id="loveButton" type="button">یه قلب دیگه برای شما دوتا <span>♥</span></button>
       <div class="love-count" id="loveCount" aria-live="polite">قلب‌های من: ۰</div>
     </section>
   </main>
 
-  <footer class="site-footer"><span>ساخته شده با عشق</span><strong>برای مامان و مامانی فاطمه</strong><span>♡</span></footer>
+  <footer class="site-footer"><span>با عشقِ خودم ساختمش</span><strong>برای مامان و مامانی</strong><span>♡</span></footer>
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
