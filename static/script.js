@@ -6,40 +6,37 @@ const themeToggle = document.getElementById("themeToggle");
 const giftAudio = document.getElementById("giftAudio");
 const audioStatus = document.getElementById("audioStatus");
 
-// Try to start the gift song as soon as the page opens.
-// Browsers may block audible autoplay; if so, retry on the visitor's first interaction.
-function tryAutoplayGiftSong() {
-  if (!giftAudio || !giftAudio.paused) return;
-  giftAudio.play().then(() => {
-    if (audioStatus) audioStatus.textContent = "آهنگ از لحظه‌ی ورود پخش شد 💗";
-    document.removeEventListener("pointerdown", retryGiftSong);
-    document.removeEventListener("keydown", retryGiftSong);
-  }).catch(() => {
-    if (audioStatus) audioStatus.textContent = "برای شروع آهنگ، یک‌بار صفحه را لمس کنید. 💗";
-  });
+// Preload early; audible autoplay may still require one user gesture.
+if (giftAudio) {
+  giftAudio.preload = "auto";
+  giftAudio.load();
 }
-function retryGiftSong() {
-  tryAutoplayGiftSong();
+let giftSongStarted = false;
+function startGiftSongFromGesture() {
+  if (!giftAudio || giftSongStarted) return;
+  // Call play directly inside the first real user gesture so browsers can authorize it.
+  const playback = giftAudio.play();
+  if (playback && typeof playback.then === "function") {
+    playback.then(() => {
+      giftSongStarted = true;
+      document.removeEventListener("pointerdown", startGiftSongFromGesture);
+      document.removeEventListener("keydown", startGiftSongFromGesture);
+      if (audioStatus) audioStatus.textContent = "آهنگ در حال پخشه 💗";
+    }).catch(() => {
+      // Keep the one-shot gesture listeners available if the browser still rejects playback.
+    });
+  } else {
+    giftSongStarted = true;
+  }
 }
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", tryAutoplayGiftSong, { once: true });
-} else {
-  tryAutoplayGiftSong();
-}
-document.addEventListener("pointerdown", retryGiftSong);
-document.addEventListener("keydown", retryGiftSong);
+// Browsers do not let a page grant itself audible-autoplay permission.
+// Start on the very first tap/key press anywhere, not only on the gift button.
+document.addEventListener("pointerdown", startGiftSongFromGesture);
+document.addEventListener("keydown", startGiftSongFromGesture);
 const persianDigits = value => String(value).replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
 
 surpriseButton?.addEventListener("click", () => {
   if (!surpriseMessage || !surpriseButton) return;
-  if (giftAudio) {
-    giftAudio.currentTime = 0;
-    giftAudio.play().then(() => {
-      if (audioStatus) audioStatus.textContent = "آهنگ در حال پخشه 💗";
-    }).catch(() => {
-      if (audioStatus) audioStatus.textContent = "برای پخش آهنگ، دکمه‌ی پخش پایین رو بزنید.";
-    });
-  }
   surpriseMessage.hidden = false;
   surpriseButton.textContent = "هدیه باز شد 💗";
   surpriseButton.disabled = true;
