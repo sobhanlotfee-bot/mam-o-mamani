@@ -120,7 +120,7 @@ document.querySelector(".magic-grid")?.addEventListener("click", async event => 
       button.textContent = document.body.classList.contains("calm-mode") ? "پایان آرامش" : "آرامش روشن/خاموش";
       break;
     case "dice": setMagicText("diceResult", "عدد شانس شما: " + persianDigits(1 + Math.floor(Math.random()*6)) + " 🎲"); break;
-    case "quiz": setMagicText("quizResult", "فقط دو نفر! مامان و مامانی فاطمه‌ی خودم. 💞"); break;
+    case "quiz": setMagicText("quizResult", "فقط دو نفر! مامان و مامانیِ خودم. 💞"); break;
     case "star": setMagicText("starResult", "🌟 ستاره‌ی آرزوتون روشن شد؛ همیشه بدرخشید!"); burstHearts(8); break;
     case "count":
       magicLoveCount++;
