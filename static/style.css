@@ -1,0 +1,36 @@
+:root{--rose:#c65c7b;--deep:#783d56;--pink:#fff0f3;--ink:#543b46;--muted:#8c707c;--paper:#fffdfd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 10% 12%,#ffe4eb 0,transparent 28%),radial-gradient(circle at 90% 30%,#fbe8f0 0,transparent 25%),#fff9fa;color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9}
+.petals{position:absolute;top:12px;left:0;width:100%;text-align:center;color:#e7a5b8;font-size:22px;opacity:.65;pointer-events:none}
+.page{width:min(920px,92%);margin:auto}
+.topline{display:flex;justify-content:space-between;padding:30px 4px 10px;color:var(--muted);font-size:13px}
+.hero{text-align:center;padding:74px 12px 88px}
+.eyebrow,.kicker{color:var(--rose);font-size:13px;font-weight:700;letter-spacing:.2px}
+.flower{font-size:56px;margin:18px 0 0;filter:drop-shadow(0 8px 10px #e8a4b755)}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.3;color:var(--deep);margin:8px 0}
+.names{font-size:clamp(19px,4vw,27px);font-weight:700;color:var(--rose);margin:8px 0 18px}
+.names span{font-size:15px;color:#bda0aa;padding:0 8px}
+.intro{color:var(--muted);font-size:15px}
+.scroll-link{display:inline-flex;gap:12px;align-items:center;margin-top:24px;padding:10px 20px;border:1px solid #efcbd5;border-radius:99px;color:var(--deep);text-decoration:none;font-size:13px;background:#ffffffa8}
+.card{background:#ffffffd9;border:1px solid #f4dce4;border-radius:26px;box-shadow:0 18px 50px #8e52610d}
+.letter{max-width:720px;margin:0 auto;padding:38px clamp(22px,6vw,58px);text-align:center}
+.section-mark{font-size:28px;color:var(--rose)}
+h2{color:var(--deep);font-size:clamp(22px,4vw,30px);margin:5px 0 18px}
+.letter p:not(.kicker):not(.signature){font-size:15px;color:#705763;margin:14px 0}
+.signature{color:var(--rose);font-weight:700;margin-top:25px}
+.signature span{font-size:20px}
+.reasons{text-align:center;padding:78px 0}
+.reason-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.reason{padding:24px 15px;border:1px solid #f3dce4;background:#fffdfd;border-radius:20px}
+.reason span{font-size:30px}.reason h3{color:var(--deep);font-size:16px;margin:8px 0 2px}.reason p{font-size:13px;color:var(--muted);margin:0}
+.surprise{text-align:center;padding:34px 20px;margin-bottom:70px}
+.surprise-icon{font-size:38px}
+.surprise p{font-size:14px;color:var(--muted)}
+button{border:0;border-radius:99px;padding:12px 25px;background:var(--rose);color:white;font:600 14px "Vazirmatn",sans-serif;cursor:pointer;box-shadow:0 8px 20px #c65c7b35;transition:transform .2s,background .2s}
+button:hover{background:#ad4968;transform:translateY(-2px)}
+.surprise-message{max-width:520px;margin:22px auto 0!important;padding:16px;background:var(--pink);border-radius:16px;color:var(--deep)!important;font-weight:700}
+footer{text-align:center;padding:0 10px 42px;color:var(--muted);font-size:13px}
+footer strong{display:block;color:var(--deep);font-size:17px}
+footer span{display:block;color:var(--rose);font-size:24px;margin-top:4px}
+@media(max-width:620px){.hero{padding:55px 8px 65px}.reason-grid{grid-template-columns:1fr;gap:11px}.reason{padding:18px}.letter{padding:30px 21px}.reasons{padding:58px 0}}
