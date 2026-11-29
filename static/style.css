@@ -929,3 +929,32 @@ body:not(.dark) .magic-card button {
   border-color:#dfc4d3 !important;
   color:#704b65 !important;
 }
+
+/* Berry blush: warmer color, richer contrast, still soft and cohesive */
+body:not(.dark){--bg:#f7e9ed;--paper:#fff8f5;--ink:#49323f;--muted:#765d6c;--rose:#c0527b;--deep:#713650;--line:#e6c1ce;--soft:#f2dce4;color:var(--ink);background:radial-gradient(ellipse at 12% 8%,rgba(226,145,174,.34),transparent 38%),radial-gradient(ellipse at 88% 26%,rgba(188,151,194,.28),transparent 36%),radial-gradient(ellipse at 55% 94%,rgba(238,177,150,.30),transparent 40%),linear-gradient(135deg,#f8e9ed,#f3e5ee 55%,#f8e9df)!important;background-attachment:fixed}
+body:not(.dark) .site-header{background:rgba(250,237,239,.94)!important;border-color:#e7c5d0!important}
+body:not(.dark) .hero{background:linear-gradient(125deg,#e9b9cb 0%,#edc9d6 44%,#d9c5df 100%)!important;border-color:#dfb7c8!important}
+body:not(.dark) .hero:before,body:not(.dark) .hero:after{color:#a94c73;opacity:.28}
+body:not(.dark) .person-card,body:not(.dark) .reason-card,body:not(.dark) .mother-day-card,body:not(.dark) .fun-card,body:not(.dark) .letter-card{background:linear-gradient(145deg,#fff7f4,#f8e8ed 100%)!important;border-color:#e7c7d1!important}
+body:not(.dark) .mom-card{background:linear-gradient(145deg,#f5d2df,#edbdcf)!important}
+body:not(.dark) .grandma-card{background:linear-gradient(145deg,#e9d8ec,#dfcbe7)!important}
+body:not(.dark) .reason-card:nth-child(2){background:linear-gradient(145deg,#f0e0ed,#e9d8e9)!important}
+body:not(.dark) .reason-card:nth-child(3){background:linear-gradient(145deg,#f8e1d5,#f1d4ce)!important}
+body:not(.dark) .quote-section{background:linear-gradient(110deg,#dfadc2,#d9c0df 55%,#edc4bf)!important;border-color:#d6aabc!important}
+body:not(.dark) .letter-card{background:linear-gradient(145deg,#fff5ef,#f7e5eb 65%,#eee3f0)!important}
+body:not(.dark) .gift-card{background:linear-gradient(135deg,#edc9d8,#dfcce8 55%,#f2d2c8)!important;border-color:#dcb9ca!important}
+body:not(.dark) .surprise-message{background:#fff0f2!important;border-color:#d69ab2!important}
+body:not(.dark) .closing-card{background:linear-gradient(130deg,#f1d5e0,#ead9ec 55%,#f5ddd3)!important}
+body:not(.dark) .site-footer{background:linear-gradient(110deg,#dfb9ca,#d8c6df 55%,#edc8c3)!important}
+body:not(.dark) .greeting-preview,body:not(.dark) .photo-frame{background:linear-gradient(130deg,#f4dce6,#e8d9ed 55%,#f3ded4)!important;border-color:#dcb9ca!important}
+body:not(.dark) .fun-card button,body:not(.dark) .upload-label,body:not(.dark) .magic-card button{background:#efd4e0!important;border-color:#d9afc2!important;color:#713650!important}
+body:not(.dark) .surprise-button,body:not(.dark) .love-button{background:linear-gradient(115deg,#b84672,#80527f)!important;color:#fff!important;box-shadow:0 9px 22px rgba(128,54,91,.2)}
+body:not(.dark) .primary-link{background:#fff5f3!important;border-color:#dfbdca!important;color:#713650!important}
+body:not(.dark) .theme-toggle{background:#f4dce5!important;border-color:#dfbdca!important;color:#713650!important}
+
+/* Stronger cinematic entrance for individual text lines and cards */
+.cinema-reveal{opacity:0;transform:translate3d(0,-42px,0);filter:blur(5px);transition:opacity .9s ease,transform 1.05s cubic-bezier(.16,1,.3,1),filter .9s ease;transition-delay:var(--cinema-delay,0ms);will-change:opacity,transform,filter}
+.cinema-reveal.cinema-visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+.hero .hero-content > *{animation:filmOpening 1.05s cubic-bezier(.16,1,.3,1) both}
+@keyframes filmOpening{from{opacity:0;transform:translate3d(0,-38px,0);filter:blur(6px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.cinema-reveal,.hero .hero-content > *{transition:none!important;animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
