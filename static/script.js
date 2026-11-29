@@ -29,33 +29,35 @@ themeToggle?.addEventListener("click", () => {
 
 // Full-screen heart celebration for the final love button.
 function fullScreenHeartStorm() {
-  // Remove an earlier layer if the button is tapped repeatedly.
-  document.querySelectorAll(".heart-storm-v2").forEach(node => node.remove());
+  // Keep the effect light on phones: one layer, fewer particles, one DOM insertion.
+  document.querySelector(".heart-storm-v2")?.remove();
   const layer = document.createElement("div");
   layer.className = "heart-storm-v2";
   layer.setAttribute("aria-hidden", "true");
-  const symbols = ["♥", "♡", "💗", "💖", "💕", "💞", "💘", "❣"];
-  const total = 280;
+  const fragment = document.createDocumentFragment();
+  const symbols = ["♥", "♡", "💗", "💖", "💕", "💞"];
+  const total = 64;
   for (let i = 0; i < total; i += 1) {
     const heart = document.createElement("span");
     heart.className = "screen-heart";
     heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
     heart.style.left = (Math.random() * 100) + "vw";
     heart.style.top = (Math.random() * 100) + "vh";
-    heart.style.setProperty("--drift-x", ((Math.random() - .5) * 34) + "vw");
-    heart.style.setProperty("--drift-y", (-18 - Math.random() * 48) + "vh");
-    heart.style.setProperty("--spin", ((Math.random() - .5) * 900) + "deg");
-    heart.style.setProperty("--duration", (2.1 + Math.random() * 2.2) + "s");
-    heart.style.animationDelay = (Math.random() * 700) + "ms";
-    heart.style.fontSize = (18 + Math.random() * 42) + "px";
-    layer.appendChild(heart);
+    heart.style.setProperty("--drift-x", ((Math.random() - .5) * 28) + "vw");
+    heart.style.setProperty("--drift-y", (-14 - Math.random() * 34) + "vh");
+    heart.style.setProperty("--spin", ((Math.random() - .5) * 540) + "deg");
+    heart.style.setProperty("--duration", (2.3 + Math.random() * 1.2) + "s");
+    heart.style.animationDelay = (Math.random() * 180) + "ms";
+    heart.style.fontSize = (16 + Math.random() * 30) + "px";
+    fragment.appendChild(heart);
   }
+  layer.appendChild(fragment);
   document.body.appendChild(layer);
   document.body.classList.add("heart-celebration");
   window.setTimeout(() => {
     layer.remove();
     document.body.classList.remove("heart-celebration");
-  }, 5200);
+  }, 3900);
 }
 
 // Cinematic scene reveals: each section enters gently from above as it comes into view.
