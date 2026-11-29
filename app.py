@@ -24,8 +24,17 @@ def telegram_call(method, payload):
         response = requests.post(f"{TELEGRAM_API}/{method}", json=payload, timeout=15)
         response.raise_for_status()
         return response.json()
-    except requests.RequestException:
-        logging.exception("Telegram API request failed")
+    except requests.HTTPError as exc:
+        # Never log the request URL: it contains the bot token.
+        response = exc.response
+        if response is not None:
+            logging.error("Telegram API returned HTTP %s: %s", response.status_code, response.text[:500])
+        else:
+            logging.error("Telegram API returned an HTTP error")
+        return None
+    except requests.RequestException as exc:
+        # Exception messages can contain the secret Telegram API URL.
+        logging.error("Telegram API network request failed (%s)", type(exc).__name__)
         return None
 
 
