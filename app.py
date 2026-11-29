@@ -93,22 +93,22 @@ def start_challenge(chat_id, message_id=None):
 def ask_stage(chat_id, stage, message_id=None):
     challenge_state[chat_id] = stage
     if stage == 1:
-        text = "مرحله‌ی اول 🧩\nآن چیست که هرچه بیشتر از آن برداری، بزرگ‌تر می‌شود؟"
+        text = "مرحله‌ی اول 🧩 | معمای زمان\nهمیشه رو به جلو می‌روم، اما پا ندارم؛ همه مرا دارند، اما هیچ‌کس نمی‌تواند نگهم دارد. من چیستم؟"
         keyboard = [
-            [{"text": "گودال", "callback_data": "s1:yes"}, {"text": "سایه", "callback_data": "s1:no1"}],
-            [{"text": "باد", "callback_data": "s1:no2"}],
+            [{"text": "زمان", "callback_data": "s1:yes"}, {"text": "سایه", "callback_data": "s1:no1"}],
+            [{"text": "خاطره", "callback_data": "s1:no2"}],
         ]
     elif stage == 2:
-        text = "مرحله‌ی دوم 💗\nاسم این هدیه و سایت قشنگ چیه؟"
+        text = "مرحله‌ی دوم 💗 | سرنخ احساسی\nاین هدیه برای دو نفر ساخته شده که در اسم سایت، با چه عنوانی از آن‌ها یاد شده؟"
         keyboard = [
             [{"text": "دو فرشته‌ی من", "callback_data": "s2:yes"}],
-            [{"text": "دنیای صورتی", "callback_data": "s2:no1"}, {"text": "هدیه‌ی عشق", "callback_data": "s2:no2"}],
+            [{"text": "دو ستاره‌ی من", "callback_data": "s2:no1"}, {"text": "دو بهار زندگی", "callback_data": "s2:no2"}],
         ]
     else:
-        text = "مرحله‌ی سوم 🔐\nرمز نهایی این چالش کدومه؟"
+        text = "مرحله‌ی سوم 🔐 | رمز نهایی\nپیام اصلی این هدیه را پیدا کن: کدام عبارت، از محبتی می‌گوید که شرط و اندازه ندارد؟"
         keyboard = [
-            [{"text": "عشق 💗", "callback_data": "s3:yes"}],
-            [{"text": "خاطره", "callback_data": "s3:no1"}, {"text": "لبخند", "callback_data": "s3:no2"}],
+            [{"text": "عشق بی‌قیدوشرط 💗", "callback_data": "s3:yes"}],
+            [{"text": "خاطره‌ی همیشگی", "callback_data": "s3:no1"}, {"text": "لبخندهای کوچک", "callback_data": "s3:no2"}],
         ]
     if message_id:
         edit_message(chat_id, message_id, text, keyboard)
