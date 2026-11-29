@@ -2,23 +2,30 @@ const surpriseButton = document.getElementById("surpriseButton");
 const surpriseMessage = document.getElementById("surpriseMessage");
 const loveButton = document.getElementById("loveButton");
 const loveCount = document.getElementById("loveCount");
+const themeToggle = document.getElementById("themeToggle");
+const persianDigits = value => String(value).replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
 
 surpriseButton?.addEventListener("click", () => {
+  if (!surpriseMessage || !surpriseButton) return;
   surpriseMessage.hidden = false;
   surpriseButton.textContent = "هدیه باز شد 💗";
   surpriseButton.disabled = true;
   surpriseButton.setAttribute("aria-expanded", "true");
   surpriseMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  burstHearts(12);
+  burstHearts(16);
 });
 
 let hearts = 0;
-const persianDigits = value => String(value).replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
-
 loveButton?.addEventListener("click", () => {
   hearts += 1;
-  loveCount.textContent = "قلب‌های من: " + persianDigits(hearts);
-  burstHearts(5);
+  if (loveCount) loveCount.textContent = "قلب‌های من: " + persianDigits(hearts);
+  burstHearts(6);
+});
+
+themeToggle?.addEventListener("click", () => {
+  const dark = document.body.classList.toggle("dark");
+  themeToggle.textContent = dark ? "☀" : "☾";
+  themeToggle.setAttribute("aria-label", dark ? "فعال کردن حالت روشن" : "فعال کردن حالت تاریک");
 });
 
 function burstHearts(amount) {
@@ -27,9 +34,134 @@ function burstHearts(amount) {
     const heart = document.createElement("span");
     heart.className = "heart-particle";
     heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    heart.style.left = (35 + Math.random() * 30) + "vw";
-    heart.style.top = (55 + Math.random() * 20) + "vh";
+    heart.style.left = (15 + Math.random() * 70) + "vw";
+    heart.style.top = (55 + Math.random() * 25) + "vh";
     document.body.appendChild(heart);
-    window.setTimeout(() => heart.remove(), 1600);
+    window.setTimeout(() => heart.remove(), 1700);
   }
+}
+
+// Live local clock and Persian date.
+function updateClock() {
+  const now = new Date();
+  const clock = document.getElementById("liveClock");
+  const date = document.getElementById("liveDate");
+  if (clock) clock.textContent = new Intl.DateTimeFormat("fa-IR", {hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now);
+  if (date) date.textContent = new Intl.DateTimeFormat("fa-IR", {weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(now);
+}
+updateClock();
+window.setInterval(updateClock, 1000);
+
+// Greeting card: live preview, copy and share.
+const greetingInput = document.getElementById("greetingInput");
+const greetingPreview = document.getElementById("greetingPreview");
+const greetingStatus = document.getElementById("greetingStatus");
+greetingInput?.addEventListener("input", () => {
+  if (greetingPreview) greetingPreview.textContent = greetingInput.value || "پیامتون اینجا نمایش داده می‌شه...";
+});
+document.getElementById("copyGreeting")?.addEventListener("click", async () => {
+  const ok = await copyText(greetingInput?.value || "");
+  if (greetingStatus) greetingStatus.textContent = ok ? "پیامت کپی شد؛ حالا می‌تونی بفرستیش 💗" : "کپی انجام نشد؛ متن رو دستی انتخاب کن.";
+});
+document.getElementById("shareGreeting")?.addEventListener("click", async () => {
+  const message = greetingInput?.value.trim();
+  if (!message) {
+    if (greetingStatus) greetingStatus.textContent = "اول یه پیام بنویس.";
+    return;
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({title:"برای مامان و مامانی", text:message});
+      if (greetingStatus) greetingStatus.textContent = "پنجره‌ی فرستادن باز شد 💌";
+    } catch (error) {
+      if (error?.name !== "AbortError" && greetingStatus) greetingStatus.textContent = "اشتراک‌گذاری در دسترس نبود.";
+    }
+  } else {
+    const ok = await copyText(message);
+    if (greetingStatus) greetingStatus.textContent = ok ? "متن کپی شد؛ توی پیام‌رسانت بچسبونش." : "امکان کپی نبود؛ متن رو دستی بردار.";
+  }
+});
+
+// Local photo preview. The selected image never leaves this device.
+let currentPhotoUrl = null;
+document.getElementById("photoUpload")?.addEventListener("change", event => {
+  const file = event.target.files?.[0];
+  const frame = document.getElementById("photoFrame");
+  if (!file || !frame) return;
+  if (!file.type.startsWith("image/")) {
+    frame.textContent = "لطفاً یک فایل عکس انتخاب کن.";
+    return;
+  }
+  if (currentPhotoUrl) URL.revokeObjectURL(currentPhotoUrl);
+  currentPhotoUrl = URL.createObjectURL(file);
+  const photo = document.createElement("img");
+  photo.src = currentPhotoUrl;
+  photo.alt = "عکس انتخاب‌شده برای قاب یادگاری";
+  frame.replaceChildren(photo);
+});
+
+// Random affectionate notes.
+const randomNotes = [
+  "مامان و مامانی، خنده‌هاتون قشنگ‌ترین صدای دنیاست. 💗",
+  "امیدوارم امروزتون پر از خبرهای خوب و دلِ آروم باشه. 🌷",
+  "یه عالمه بوس و عشق برای شما دوتا! 💐",
+  "خونه با حضور شما گرم‌تر و قشنگ‌تره. 🏡",
+  "آرزو می‌کنم همیشه سلامت و خوشحال باشید. ✨",
+  "شما دوتا از قشنگ‌ترین نعمت‌های زندگی منید. 💞"
+];
+document.getElementById("newRandomNote")?.addEventListener("click", () => {
+  const node = document.getElementById("randomNote");
+  if (node) node.textContent = randomNotes[Math.floor(Math.random() * randomNotes.length)];
+  burstHearts(4);
+});
+
+// A keepsake saved only in this browser on this device.
+const memoryInput = document.getElementById("memoryInput");
+const memoryStatus = document.getElementById("memoryStatus");
+try {
+  const savedMemory = localStorage.getItem("do-fereshteh-memory");
+  if (savedMemory && memoryInput) memoryInput.value = savedMemory;
+} catch {}
+document.getElementById("saveMemory")?.addEventListener("click", () => {
+  const value = memoryInput?.value.trim() || "";
+  if (!value) {
+    if (memoryStatus) memoryStatus.textContent = "اول یه خاطره یا جمله بنویس.";
+    return;
+  }
+  try {
+    localStorage.setItem("do-fereshteh-memory", value);
+    if (memoryStatus) memoryStatus.textContent = "یادگاری روی همین گوشی ذخیره شد 💗";
+  } catch {
+    if (memoryStatus) memoryStatus.textContent = "مرورگر اجازه‌ی ذخیره نداد.";
+  }
+});
+document.getElementById("clearMemory")?.addEventListener("click", () => {
+  try {
+    localStorage.removeItem("do-fereshteh-memory");
+    if (memoryInput) memoryInput.value = "";
+    if (memoryStatus) memoryStatus.textContent = "یادگاری پاک شد.";
+  } catch {
+    if (memoryStatus) memoryStatus.textContent = "پاک کردن انجام نشد.";
+  }
+});
+
+async function copyText(value) {
+  if (!value) return false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+  } catch {}
+  const field = document.createElement("textarea");
+  field.value = value;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.appendChild(field);
+  field.select();
+  let success = false;
+  try { success = document.execCommand("copy"); } catch {}
+  field.remove();
+  return success;
 }
