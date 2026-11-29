@@ -234,3 +234,59 @@ body.dark .closing .love-button,body.dark .closing .love-count { background:#302
   .closing .love-button { width:100%; max-width:310px; font-size:12px; }
   .site-footer { padding-bottom:22px; }
 }
+
+
+/* Cinematic, steady-page presentation */
+html { scroll-behavior: smooth; }
+body { overflow-anchor: none; }
+.cinema-reveal {
+  opacity: 0;
+  transform: translate3d(0,-34px,0);
+  filter: blur(3px);
+  transition: opacity .85s ease, transform .95s cubic-bezier(.2,.75,.2,1), filter .85s ease;
+  transition-delay: var(--cinema-delay, 0ms);
+  will-change: opacity, transform;
+}
+.cinema-reveal.cinema-visible {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+  filter: blur(0);
+}
+.hero .hero-content > * { animation: filmOpening .95s both; }
+.hero .hero-content > *:nth-child(1) { animation-delay: .12s; }
+.hero .hero-content > *:nth-child(2) { animation-delay: .28s; }
+.hero .hero-content > *:nth-child(3) { animation-delay: .44s; }
+.hero .hero-content > *:nth-child(4) { animation-delay: .60s; }
+.hero .hero-content > *:nth-child(5) { animation-delay: .76s; }
+.hero .hero-content > *:nth-child(6) { animation-delay: .92s; }
+@keyframes filmOpening {
+  from { opacity:0; transform:translateY(-28px); filter:blur(5px); }
+  to { opacity:1; transform:translateY(0); filter:blur(0); }
+}
+.heart-storm {
+  position:fixed; inset:0; z-index:9999; overflow:hidden;
+  pointer-events:none; isolation:isolate;
+  background:radial-gradient(ellipse at center,rgba(255,226,237,.18),rgba(255,240,246,.08) 55%,transparent 80%);
+  animation:stormFade 3.4s ease both;
+}
+.storm-heart {
+  position:absolute; top:-12vh; display:block;
+  color:#d94f7d; text-shadow:0 5px 22px rgba(198,92,123,.25);
+  animation:heartRain 2.45s cubic-bezier(.2,.65,.3,1) both;
+}
+.storm-heart:nth-child(3n) { color:#ef8eac; }
+.storm-heart:nth-child(3n + 1) { color:#bd547b; }
+@keyframes heartRain {
+  0% { transform:translate3d(0,-8vh,0) rotate(0) scale(.45); opacity:0; }
+  12% { opacity:1; }
+  100% { transform:translate3d(var(--drift),115vh,0) rotate(var(--spin)) scale(1.15); opacity:0; }
+}
+@keyframes stormFade { 0%,82% { opacity:1; } 100% { opacity:0; } }
+body.heart-celebration .closing-card { animation:lovePulse .7s ease 2; }
+@keyframes lovePulse {
+  50% { transform:scale(1.025); box-shadow:0 22px 75px rgba(198,92,123,.22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema-reveal,.hero .hero-content > * { transition:none; animation:none; opacity:1; transform:none; filter:none; }
+  .storm-heart { animation-duration:.6s; }
+}
