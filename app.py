@@ -125,9 +125,9 @@ def ask_stage(chat_id, stage, message_id=None):
             "کدام گزینه تاریخ تولدشان را درست نشان می‌دهد؟"
         )
         keyboard = [
-            [{"text": "مامان: ۶ تیر ۱۳۶۱ | مامانی: ۲۰ تیر ۱۳۳۸", "callback_data": "s4:yes"}],
             [{"text": "مامان: ۲۰ تیر ۱۳۳۸ | مامانی: ۶ تیر ۱۳۶۱", "callback_data": "s4:no1"}],
             [{"text": "مامان: ۶ خرداد ۱۳۶۱ | مامانی: ۲۰ خرداد ۱۳۳۸", "callback_data": "s4:no2"}],
+            [{"text": "مامان: ۶ تیر ۱۳۶۱ | مامانی: ۲۰ تیر ۱۳۳۸", "callback_data": "s4:yes"}],
         ]
     else:
         text = (
