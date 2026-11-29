@@ -1,10 +1,169 @@
-from flask import Flask, render_template
+import os
+import logging
+import requests
+from flask import Flask, render_template, request, abort
 
 app = Flask(__name__)
+logging.basicConfig(level=logging.INFO)
+
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+WEBHOOK_SECRET = os.getenv("TELEGRAM_WEBHOOK_SECRET", "")
+SITE_URL = "https://mam-o-mamani.onrender.com"
+TELEGRAM_API = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}" if TELEGRAM_TOKEN else ""
+
+# Lightweight per-chat progress. Render's free service may restart, clearing this state.
+challenge_state = {}
+last_update_id = 0
+
+
+def telegram_call(method, payload):
+    if not TELEGRAM_API:
+        logging.error("TELEGRAM_BOT_TOKEN is not configured")
+        return None
+    try:
+        response = requests.post(f"{TELEGRAM_API}/{method}", json=payload, timeout=15)
+        response.raise_for_status()
+        return response.json()
+    except requests.RequestException:
+        logging.exception("Telegram API request failed")
+        return None
+
+
+def send_message(chat_id, text, keyboard=None):
+    payload = {"chat_id": chat_id, "text": text}
+    if keyboard:
+        payload["reply_markup"] = {"inline_keyboard": keyboard}
+    return telegram_call("sendMessage", payload)
+
+
+def edit_message(chat_id, message_id, text, keyboard=None):
+    payload = {"chat_id": chat_id, "message_id": message_id, "text": text}
+    if keyboard:
+        payload["reply_markup"] = {"inline_keyboard": keyboard}
+    return telegram_call("editMessageText", payload)
+
+
+def answer_callback(callback_id, text=""):
+    return telegram_call("answerCallbackQuery", {"callback_query_id": callback_id, "text": text})
+
+
+def start_challenge(chat_id, message_id=None):
+    challenge_state[chat_id] = 0
+    text = (
+        "سلام! 💗 به چالش کوچولوی «دو فرشته‌ی من» خوش اومدی.\n"
+        "برای رسیدن به هدیه، سه مرحله‌ی کوتاه رو پشت سر بذار. آماده‌ای؟"
+    )
+    keyboard = [[{"text": "شروع چالش 🌷", "callback_data": "begin"}]]
+    if message_id:
+        edit_message(chat_id, message_id, text, keyboard)
+    else:
+        send_message(chat_id, text, keyboard)
+
+
+def ask_stage(chat_id, stage, message_id=None):
+    challenge_state[chat_id] = stage
+    if stage == 1:
+        text = "مرحله‌ی اول 🧩\nآن چیست که هرچه بیشتر از آن برداری، بزرگ‌تر می‌شود؟"
+        keyboard = [
+            [{"text": "گودال", "callback_data": "s1:yes"}, {"text": "سایه", "callback_data": "s1:no1"}],
+            [{"text": "باد", "callback_data": "s1:no2"}],
+        ]
+    elif stage == 2:
+        text = "مرحله‌ی دوم 💗\nاسم این هدیه و سایت قشنگ چیه؟"
+        keyboard = [
+            [{"text": "دو فرشته‌ی من", "callback_data": "s2:yes"}],
+            [{"text": "دنیای صورتی", "callback_data": "s2:no1"}, {"text": "هدیه‌ی عشق", "callback_data": "s2:no2"}],
+        ]
+    else:
+        text = "مرحله‌ی سوم 🔐\nرمز نهایی این چالش کدومه؟"
+        keyboard = [
+            [{"text": "عشق 💗", "callback_data": "s3:yes"}],
+            [{"text": "خاطره", "callback_data": "s3:no1"}, {"text": "لبخند", "callback_data": "s3:no2"}],
+        ]
+    if message_id:
+        edit_message(chat_id, message_id, text, keyboard)
+    else:
+        send_message(chat_id, text, keyboard)
+
+
+def handle_callback(callback):
+    callback_id = callback.get("id")
+    data = callback.get("data", "")
+    message = callback.get("message") or {}
+    chat_id = (message.get("chat") or {}).get("id")
+    message_id = message.get("message_id")
+    if not chat_id:
+        answer_callback(callback_id)
+        return
+
+    if data == "begin":
+        answer_callback(callback_id, "بزن بریم! 🌷")
+        ask_stage(chat_id, 1, message_id)
+        return
+
+    if data in ("s1:yes", "s2:yes", "s3:yes"):
+        stage = int(data[1])
+        if challenge_state.get(chat_id) != stage:
+            answer_callback(callback_id, "این مرحله الان فعال نیست؛ از /start شروع کن.")
+            return
+        answer_callback(callback_id, "آفرین! جواب درست بود 💗")
+        if stage < 3:
+            ask_stage(chat_id, stage + 1, message_id)
+        else:
+            challenge_state[chat_id] = 4
+            edit_message(
+                chat_id,
+                message_id,
+                "🎉 آفرین! هر سه مرحله رو با موفقیت گذروندی.\n"
+                "حالا هدیه‌ی کوچولوت آماده‌ست؛ با عشق وارد شو! 💗\n\n" + SITE_URL,
+                [[{"text": "باز کردن سایت دو فرشته‌ی من 💞", "url": SITE_URL}]],
+            )
+        return
+
+    if data.startswith(("s1:", "s2:", "s3:")):
+        stage = int(data[1])
+        if challenge_state.get(chat_id) != stage:
+            answer_callback(callback_id, "این مرحله الان فعال نیست؛ از /start شروع کن.")
+            return
+        answer_callback(callback_id, "این یکی درست نبود؛ یه بار دیگه امتحان کن 😊")
+        ask_stage(chat_id, stage, message_id)
+        return
+
+    answer_callback(callback_id)
+
 
 @app.route("/")
 def home():
     return render_template("index.html")
 
+
+@app.route("/telegram-webhook", methods=["POST"])
+def telegram_webhook():
+    global last_update_id
+    if WEBHOOK_SECRET:
+        supplied_secret = request.headers.get("X-Telegram-Bot-Api-Secret-Token", "")
+        if supplied_secret != WEBHOOK_SECRET:
+            abort(403)
+    update = request.get_json(silent=True) or {}
+    update_id = update.get("update_id")
+    if isinstance(update_id, int):
+        if update_id <= last_update_id:
+            return "ok"
+        last_update_id = update_id
+
+    message = update.get("message") or {}
+    if message:
+        chat_id = (message.get("chat") or {}).get("id")
+        text = (message.get("text") or "").strip()
+        if chat_id and (text.startswith("/start") or text.startswith("/restart")):
+            start_challenge(chat_id)
+        elif chat_id and text.startswith("/help"):
+            send_message(chat_id, "برای شروع یا تکرار چالش، دستور /start رو بفرست. 💗")
+    callback = update.get("callback_query")
+    if callback:
+        handle_callback(callback)
+    return "ok"
+
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")))
