@@ -138,8 +138,10 @@
         <article class="fun-card">
           <div class="fun-icon">🖼️</div><h3>قاب عکس دونفره</h3>
           <label class="upload-label" for="photoUpload">انتخاب عکس از گوشی</label>
-          <input id="photoUpload" type="file" accept="image/*">
+          <input id="photoUpload" type="file" accept="image/*" capture="environment">
           <div class="photo-frame" id="photoFrame"><span>🌷</span><small>عکس قشنگتون اینجا میاد</small></div>
+          <div class="fun-actions"><button type="button" id="savePhoto" disabled>ذخیره عکس روی گوشی 💾</button></div>
+          <p class="fun-hint" id="photoStatus" aria-live="polite"></p>
           <p class="fun-hint">عکس فقط روی همین دستگاه نمایش داده می‌شه و جایی آپلود نمی‌شه.</p>
         </article>
         <article class="fun-card">
