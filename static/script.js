@@ -6,33 +6,34 @@ const themeToggle = document.getElementById("themeToggle");
 const giftAudio = document.getElementById("giftAudio");
 const audioStatus = document.getElementById("audioStatus");
 
-// Preload early; audible autoplay may still require one user gesture.
+// Load the song as soon as the page is parsed; wait for an explicit choice before playing.
 if (giftAudio) {
   giftAudio.preload = "auto";
   giftAudio.load();
 }
-let giftSongStarted = false;
-function startGiftSongFromGesture() {
-  if (!giftAudio || giftSongStarted) return;
-  // Call play directly inside the first real user gesture so browsers can authorize it.
+const musicConsent = document.getElementById("musicConsent");
+const musicYes = document.getElementById("musicYes");
+const musicNo = document.getElementById("musicNo");
+function closeMusicConsent() {
+  if (musicConsent) musicConsent.hidden = true;
+}
+musicYes?.addEventListener("click", () => {
+  if (!giftAudio) {
+    closeMusicConsent();
+    return;
+  }
+  // play() is called directly from the user's button click, satisfying browser gesture rules.
   const playback = giftAudio.play();
   if (playback && typeof playback.then === "function") {
     playback.then(() => {
-      giftSongStarted = true;
-      document.removeEventListener("pointerdown", startGiftSongFromGesture);
-      document.removeEventListener("keydown", startGiftSongFromGesture);
       if (audioStatus) audioStatus.textContent = "آهنگ در حال پخشه 💗";
     }).catch(() => {
-      // Keep the one-shot gesture listeners available if the browser still rejects playback.
+      if (audioStatus) audioStatus.textContent = "پخش آهنگ ممکن نشد؛ دوباره روی «آره» بزن.";
     });
-  } else {
-    giftSongStarted = true;
   }
-}
-// Browsers do not let a page grant itself audible-autoplay permission.
-// Start on the very first tap/key press anywhere, not only on the gift button.
-document.addEventListener("pointerdown", startGiftSongFromGesture);
-document.addEventListener("keydown", startGiftSongFromGesture);
+  closeMusicConsent();
+});
+musicNo?.addEventListener("click", closeMusicConsent);
 const persianDigits = value => String(value).replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
 
 surpriseButton?.addEventListener("click", () => {
