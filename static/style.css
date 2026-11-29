@@ -717,3 +717,59 @@ body:not(.dark) .magic-card button {
 }
 body:not(.dark) .surprise-button { background:linear-gradient(120deg,#b97898,#92749d); }
 body:not(.dark) .surprise-button:hover { background:#a96e8d; }
+
+
+/* Blended color wash: colors mingle across the whole page, not by section */
+body:not(.dark) {
+  background-color:#f8eaf0;
+  background-image:
+    radial-gradient(ellipse at 8% 12%,rgba(231,164,190,.30) 0%,transparent 34%),
+    radial-gradient(ellipse at 82% 18%,rgba(202,174,215,.27) 0%,transparent 32%),
+    radial-gradient(ellipse at 28% 48%,rgba(246,199,190,.25) 0%,transparent 35%),
+    radial-gradient(ellipse at 92% 68%,rgba(219,180,205,.27) 0%,transparent 33%),
+    radial-gradient(ellipse at 14% 88%,rgba(239,190,207,.24) 0%,transparent 31%),
+    linear-gradient(135deg,#f8eaf0,#f4e8f0 48%,#f8ece8);
+  background-attachment:fixed;
+}
+body:not(.dark) .site-header {
+  background:rgba(249,235,241,.82);
+  backdrop-filter:blur(14px);
+}
+body:not(.dark) .hero,
+body:not(.dark) .person-card,
+body:not(.dark) .reason-card,
+body:not(.dark) .mother-day-card,
+body:not(.dark) .fun-card,
+body:not(.dark) .letter-card,
+body:not(.dark) .quote-section,
+body:not(.dark) .gift-card,
+body:not(.dark) .closing-card,
+body:not(.dark) .site-footer {
+  background:
+    linear-gradient(125deg,rgba(244,211,225,.78),rgba(235,218,239,.72) 48%,rgba(250,224,218,.76));
+  border-color:rgba(220,180,202,.72);
+  backdrop-filter:blur(8px);
+}
+body:not(.dark) .mom-card,
+body:not(.dark) .grandma-card {
+  background:
+    linear-gradient(135deg,rgba(246,211,224,.84),rgba(235,216,238,.78) 55%,rgba(250,226,220,.80));
+}
+body:not(.dark) .quote-section,
+body:not(.dark) .gift-card {
+  background:
+    linear-gradient(115deg,rgba(231,190,211,.88),rgba(220,199,230,.84) 52%,rgba(244,207,211,.86));
+}
+body:not(.dark) .greeting-preview,
+body:not(.dark) .photo-frame {
+  background:linear-gradient(130deg,#f3dfe9,#e9e0f0 55%,#f5e1dc);
+}
+body:not(.dark) .fun-card button,
+body:not(.dark) .upload-label,
+body:not(.dark) .magic-card button {
+  background:linear-gradient(120deg,#efd7e4,#e7dced 55%,#f3dedb);
+  border-color:#dfc4d5;color:#79566e;
+}
+body:not(.dark) .surprise-button {
+  background:linear-gradient(115deg,#bd7896,#a17ba6 55%,#c88a9d);
+}
