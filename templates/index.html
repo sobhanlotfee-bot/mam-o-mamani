@@ -17,9 +17,10 @@
   <header class="site-header">
     <a class="brand" href="#" aria-label="صفحه اصلی">♡ <span>دو فرشته‌ی من</span></a>
     <nav aria-label="ناوبری اصلی">
-      <a href="#about">برای شما دوتا</a><a href="#mothers-day">روز مادر</a><a href="#letter">نامه</a><a href="#gift">هدیه</a>
+      <a href="#about">برای شما دوتا</a><a href="#mothers-day">روز مادر</a><a href="#letter">نامه</a><a href="#fun">قابلیت‌ها</a><a href="#gift">هدیه</a>
     </nav>
-    </header>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر حالت رنگ">☾</button>
+  </header>
 
   <main>
     <section class="hero" id="home">
@@ -111,6 +112,46 @@
     </section>
 
 
+
+    <section class="section fun-section" id="fun">
+      <div class="section-heading">
+        <span class="eyebrow">یه گوشه‌ی جادویی</span>
+        <h2>این قسمت رو خودتون امتحان کنید!</h2>
+        <p>چندتا چیز واقعی و تعاملی که می‌تونید باهاش بازی کنید یا یادگاری بسازید.</p>
+      </div>
+      <div class="fun-grid">
+        <article class="fun-card clock-card">
+          <div class="fun-icon">🕰️</div><h3>ساعت زنده‌ی عشق</h3>
+          <div id="liveClock" class="live-clock">--:--:--</div>
+          <p id="liveDate" class="fun-hint">امروز، یه روز قشنگه.</p>
+        </article>
+        <article class="fun-card">
+          <div class="fun-icon">💌</div><h3>کارت تبریک خودتون</h3>
+          <textarea id="greetingInput" maxlength="220" placeholder="یه پیام از ته دلت بنویس...">مامان و مامانی عزیزم، دوستتون دارم؛ همیشه بخندید! 💗</textarea>
+          <div class="greeting-preview" id="greetingPreview">مامان و مامانی عزیزم، دوستتون دارم؛ همیشه بخندید! 💗</div>
+          <div class="fun-actions"><button type="button" id="copyGreeting">کپی پیام</button><button type="button" id="shareGreeting">فرستادن</button></div>
+          <p class="fun-hint" id="greetingStatus" aria-live="polite"></p>
+        </article>
+        <article class="fun-card">
+          <div class="fun-icon">🖼️</div><h3>قاب عکس دونفره</h3>
+          <label class="upload-label" for="photoUpload">انتخاب عکس از گوشی</label>
+          <input id="photoUpload" type="file" accept="image/*">
+          <div class="photo-frame" id="photoFrame"><span>🌷</span><small>عکس قشنگتون اینجا میاد</small></div>
+          <p class="fun-hint">عکس فقط روی همین دستگاه نمایش داده می‌شه و جایی آپلود نمی‌شه.</p>
+        </article>
+        <article class="fun-card">
+          <div class="fun-icon">🎁</div><h3>پیام شانسی مخصوص شما</h3>
+          <p class="random-note" id="randomNote">برای شما دوتا یه عالمه اتفاق خوب آرزو می‌کنم.</p>
+          <button type="button" id="newRandomNote">یه پیام دیگه بگو!</button>
+        </article>
+        <article class="fun-card">
+          <div class="fun-icon">💾</div><h3>یادگاری من</h3>
+          <textarea id="memoryInput" maxlength="180" placeholder="یه خاطره یا جمله‌ی قشنگ بنویس..."></textarea>
+          <div class="fun-actions"><button type="button" id="saveMemory">ذخیره روی همین گوشی</button><button type="button" id="clearMemory">پاک کردن</button></div>
+          <p class="fun-hint" id="memoryStatus" aria-live="polite">یادگاری فقط در همین مرورگر ذخیره می‌شه.</p>
+        </article>
+      </div>
+    </section>
 
     <section class="closing">
       <div class="closing-flower">🌸</div>
