@@ -174,22 +174,44 @@ document.getElementById("shareGreeting")?.addEventListener("click", async () => 
   }
 });
 
-// Local photo preview. The selected image never leaves this device.
+// Local photo preview and a user-triggered download. The image stays on this device.
 let currentPhotoUrl = null;
+let currentPhotoFile = null;
+const photoSaveButton = document.getElementById("savePhoto");
+const photoStatus = document.getElementById("photoStatus");
 document.getElementById("photoUpload")?.addEventListener("change", event => {
   const file = event.target.files?.[0];
   const frame = document.getElementById("photoFrame");
   if (!file || !frame) return;
   if (!file.type.startsWith("image/")) {
     frame.textContent = "لطفاً یک فایل عکس انتخاب کن.";
+    if (photoSaveButton) photoSaveButton.disabled = true;
+    if (photoStatus) photoStatus.textContent = "این فایل عکس نیست.";
     return;
   }
   if (currentPhotoUrl) URL.revokeObjectURL(currentPhotoUrl);
+  currentPhotoFile = file;
   currentPhotoUrl = URL.createObjectURL(file);
   const photo = document.createElement("img");
   photo.src = currentPhotoUrl;
   photo.alt = "عکس انتخاب‌شده برای قاب یادگاری";
   frame.replaceChildren(photo);
+  if (photoSaveButton) photoSaveButton.disabled = false;
+  if (photoStatus) photoStatus.textContent = "عکس آماده‌ی ذخیره است.";
+});
+photoSaveButton?.addEventListener("click", () => {
+  if (!currentPhotoFile || !currentPhotoUrl) {
+    if (photoStatus) photoStatus.textContent = "اول یک عکس انتخاب کن.";
+    return;
+  }
+  const link = document.createElement("a");
+  link.href = currentPhotoUrl;
+  const safeName = (currentPhotoFile.name || "memory-photo").replace(/[^\w.-]+/g, "_");
+  link.download = safeName.includes(".") ? safeName : safeName + ".jpg";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  if (photoStatus) photoStatus.textContent = "درخواست ذخیره‌ی عکس انجام شد؛ اگر گوشی پرسید، ذخیره را تأیید کن. 💗";
 });
 
 // Random affectionate notes.
