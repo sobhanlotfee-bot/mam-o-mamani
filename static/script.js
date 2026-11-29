@@ -73,12 +73,13 @@ document.querySelector(".magic-grid")?.addEventListener("click", async event => 
     case "compliment": setMagicText("complimentResult", pick(compliments)); break;
     case "color": setMagicText("colorResult", pick(colors)); break;
     case "wish": setMagicText("wishResult", pick(wishes)); break;
-    case "rain": burstHearts(35); break;
+    case "rain": burstHearts(35); button.closest(".magic-card")?.querySelector(".magic-result")?.replaceChildren(document.createTextNode("یه عالمه قلب برای شما دوتا! 💗")); break;
     case "party":
       document.body.classList.remove("party-flash");
       void document.body.offsetWidth;
       document.body.classList.add("party-flash");
       burstHearts(45);
+      button.closest(".magic-card")?.querySelector(".magic-result")?.replaceChildren(document.createTextNode("هورااا! جشنِ مامان و مامانیه! 🎉"));
       break;
     case "clock":
       setMagicText("clockResult", new Intl.DateTimeFormat("fa-IR", {hour:"2-digit",minute:"2-digit"}).format(new Date()) + "؛ وقت دوست داشتنه!");
@@ -91,23 +92,28 @@ document.querySelector(".magic-grid")?.addEventListener("click", async event => 
       setMagicText("noteResult", note ? "یادداشت قشنگتون: «" + note + "» 💌" : "اول یه جمله‌ی کوتاه بنویسید.");
       break;
     }
-    case "copy":
-      try {
-        await navigator.clipboard.writeText("مامان و مامانی فاطمه عزیزم، دوستتون دارم؛ ممنون که دنیام رو قشنگ‌تر می‌کنید. 💗");
-        button.textContent = "کپی شد ✓";
-      } catch {
-        setMagicText("magicMessage", "کپی خودکار در این مرورگر در دسترس نیست؛ می‌تونید پیام هدیه رو انتخاب و کپی کنید.");
-      }
+    case "copy": {
+      const copied = await copyText("مامان و مامانی عزیزم، خیلی دوستتون دارم؛ ممنون که دنیام رو قشنگ‌تر می‌کنید. 💗");
+      button.textContent = copied ? "کپی شد ✓" : "متن رو انتخاب و کپی کنید";
+      setMagicText("magicMessage", copied ? "پیام قشنگتون کپی شد؛ هر جا خواستید بفرستیدش! 💌" : "مرورگر اجازه‌ی کپی نداد؛ پیام هدیه رو می‌تونید دستی انتخاب کنید.");
       break;
+    }
     case "print": window.print(); break;
-    case "share":
+    case "share": {
       if (navigator.share) {
-        try { await navigator.share({title:"دو فرشته‌ی من",text:"یه هدیه‌ی پر از عشق برای مامان و مامانی",url:location.href}); } catch {}
+        try {
+          await navigator.share({title:"دو فرشته‌ی من",text:"یه هدیه‌ی پر از عشق برای مامان و مامانی",url:location.href});
+          button.textContent = "فرستاده شد ✓";
+        } catch (error) {
+          if (error?.name !== "AbortError") setMagicText("magicMessage", "اشتراک‌گذاری انجام نشد؛ می‌تونید آدرس سایت رو از نوار مرورگر کپی کنید.");
+        }
       } else {
-        try { await navigator.clipboard.writeText(location.href); button.textContent = "لینک کپی شد ✓"; }
-        catch { setMagicText("magicMessage", location.href); }
+        const copied = await copyText(location.href);
+        button.textContent = copied ? "لینک کپی شد ✓" : "لینک سایت رو از نوار مرورگر کپی کنید";
+        setMagicText("magicMessage", copied ? "لینک سایت کپی شد؛ بفرستیدش برای هر کی دوست دارید. 💗" : location.href);
       }
       break;
+    }
     case "top": window.scrollTo({top:0,behavior:"smooth"}); break;
     case "calm":
       document.body.classList.toggle("calm-mode");
@@ -122,3 +128,26 @@ document.querySelector(".magic-grid")?.addEventListener("click", async event => 
       break;
   }
 });
+
+
+async function copyText(value) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+  } catch {}
+  const field = document.createElement("textarea");
+  field.value = value;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  field.style.pointerEvents = "none";
+  document.body.appendChild(field);
+  field.select();
+  field.setSelectionRange(0, field.value.length);
+  let success = false;
+  try { success = document.execCommand("copy"); } catch {}
+  field.remove();
+  return success;
+}
