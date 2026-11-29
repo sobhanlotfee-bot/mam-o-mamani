@@ -198,3 +198,39 @@ body.dark .greeting-preview,body.dark .photo-frame { background:#49303d; border-
   .fun-card { padding:21px 17px; }
   .photo-frame { min-height:145px; }
 }
+
+/* Polished final love note and footer */
+.closing { padding: 48px 18px 58px; }
+.closing-card {
+  position:relative; isolation:isolate; overflow:hidden;
+  width:min(680px,100%); margin:0 auto; padding:34px 24px 26px;
+  border:1px solid var(--line); border-radius:30px;
+  background:linear-gradient(145deg,var(--paper),var(--soft));
+  box-shadow:var(--shadow);
+}
+.closing-card::before,.closing-card::after {
+  content:"♡"; position:absolute; z-index:-1; color:var(--rose);
+  opacity:.12; font-size:115px; line-height:1;
+}
+.closing-card::before { top:-24px; right:14px; transform:rotate(18deg); }
+.closing-card::after { bottom:-38px; left:12px; transform:rotate(-18deg); }
+.closing-flower { font-size:42px; margin-bottom:8px; }
+.closing-kicker { display:inline-block; margin-bottom:8px; color:var(--rose); font-size:12px; font-weight:800; }
+.closing h2 { margin:4px 0 9px; color:var(--deep); font-size:clamp(21px,4vw,29px); }
+.closing> .closing-card > p { margin:0 0 20px; color:var(--muted); font-size:13px; line-height:2; }
+.closing .love-button { min-height:46px; padding:11px 22px; border-radius:30px; background:var(--paper); color:var(--rose); border:1px solid var(--line); box-shadow:0 8px 22px rgba(140,75,100,.10); font-family:inherit; font-weight:800; cursor:pointer; transition:transform .2s,box-shadow .2s; }
+.closing .love-button:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(140,75,100,.16); }
+.closing .love-button:focus-visible { outline:3px solid #e9a9bd; outline-offset:3px; }
+.closing .love-count { display:inline-block; margin:15px auto 0; padding:7px 15px; border-radius:30px; background:var(--paper); border:1px solid var(--line); color:var(--muted); font-weight:700; }
+.closing-sparkles { margin-top:17px; color:var(--rose); opacity:.7; letter-spacing:5px; }
+.site-footer { gap:7px; align-items:center; padding:22px 15px 26px; background:var(--soft); border-top:1px solid var(--line); }
+.site-footer strong { font-size:15px; }
+.site-footer .footer-heart { font-size:21px; color:var(--rose); line-height:1.2; }
+body.dark .closing-card { background:linear-gradient(145deg,#30232d,#49303d); }
+body.dark .closing .love-button,body.dark .closing .love-count { background:#30232d; border-color:var(--line); }
+@media(max-width:600px) {
+  .closing { padding:32px 14px 42px; }
+  .closing-card { padding:28px 17px 22px; border-radius:24px; }
+  .closing .love-button { width:100%; max-width:310px; font-size:12px; }
+  .site-footer { padding-bottom:22px; }
+}
