@@ -290,3 +290,69 @@ body.heart-celebration .closing-card { animation:lovePulse .7s ease 2; }
   .cinema-reveal,.hero .hero-content > * { transition:none; animation:none; opacity:1; transform:none; filter:none; }
   .storm-heart { animation-duration:.6s; }
 }
+
+
+/* Bigger cinematic treatment and a heart explosion that fills the screen */
+.cinema-reveal {
+  opacity:0;
+  transform:translate3d(0,-52px,0) scale(.975);
+  filter:blur(7px);
+  transition:opacity 1.05s ease,transform 1.15s cubic-bezier(.16,1,.3,1),filter 1s ease;
+}
+.cinema-reveal.cinema-visible {
+  opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0);
+}
+.section-heading.cinema-reveal { transition-delay:80ms; }
+.person-card.cinema-reveal,.mother-day-card.cinema-reveal,.fun-card.cinema-reveal {
+  transition-duration:1.1s;
+}
+.hero { isolation:isolate; }
+.hero:before,.hero:after { animation:floatDecor 7s ease-in-out infinite alternate; }
+.hero:after { animation-delay:-3.5s; }
+@keyframes floatDecor {
+  from { transform:translate3d(0,-12px,0) rotate(-8deg) scale(.94); }
+  to { transform:translate3d(0,18px,0) rotate(12deg) scale(1.08); }
+}
+.hero-content { animation:cinemaHero 1.25s cubic-bezier(.16,1,.3,1) both; }
+@keyframes cinemaHero {
+  from { opacity:0; transform:translateY(45px) scale(.96); filter:blur(10px); }
+  to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+.heart-storm {
+  position:fixed; inset:0; z-index:99999; overflow:hidden;
+  pointer-events:none; isolation:isolate;
+  background:radial-gradient(circle at center,rgba(255,218,232,.48),rgba(255,235,243,.22) 42%,rgba(198,92,123,.12) 100%);
+  backdrop-filter:blur(2px);
+  animation:stormFade 3.6s ease both;
+}
+.storm-heart {
+  position:absolute; display:block; line-height:1;
+  color:#d94f7d; text-shadow:0 6px 24px rgba(198,52,105,.32);
+  will-change:transform,opacity;
+}
+.storm-heart:nth-child(3n) { color:#f08cac; }
+.storm-heart:nth-child(3n + 1) { color:#b83f70; }
+.storm-burst { animation:heartExplosion 2.15s cubic-bezier(.12,.72,.25,1) both; }
+.storm-fall { animation:heartExplosion 2.8s cubic-bezier(.12,.72,.25,1) both, heartTwinkle .55s ease-in-out infinite alternate; }
+@keyframes heartExplosion {
+  0% { opacity:0; transform:translate(-50%,-50%) scale(.1) rotate(0); }
+  12% { opacity:1; }
+  100% { opacity:0; transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.35) rotate(var(--spin)); }
+}
+@keyframes heartTwinkle { from { filter:brightness(1); } to { filter:brightness(1.35); } }
+@keyframes stormFade { 0%,72% { opacity:1; } 100% { opacity:0; } }
+body.heart-celebration::after {
+  content:""; position:fixed; inset:0; z-index:99998; pointer-events:none;
+  border:14px solid rgba(226,112,151,.24);
+  animation:screenPulse 1s ease 2;
+}
+@keyframes screenPulse {
+  0% { opacity:0; transform:scale(1.035); }
+  45% { opacity:1; transform:scale(1); }
+  100% { opacity:0; transform:scale(.99); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero:before,.hero:after { animation:none; }
+  .hero-content { animation:none; }
+  .storm-burst,.storm-fall { animation-duration:.7s; }
+}
