@@ -133,3 +133,27 @@ body.calm-mode .person-card,body.calm-mode .reason-card,body.calm-mode .magic-ca
 
 .magic-card button{font-family:inherit;font-weight:700;font-size:11px}
 .magic-card input{font-family:inherit}
+
+
+/* Little surprise cards are sprinkled between the main sections */
+.magic-section{display:none}
+.magic-strip{width:min(1060px,92%);margin:0 auto;padding:24px 0 34px}
+.magic-strip-heading{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 15px;color:var(--rose);font-weight:800;font-size:14px}
+.magic-strip-heading small{font-size:11px;font-weight:500;color:var(--muted)}
+.magic-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.magic-card{min-width:0;text-align:center;padding:16px 11px;border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.magic-card>span{font-size:27px}
+.magic-card h3{font-size:13px;color:var(--deep);margin:0}
+.magic-card button{border:1px solid #e8c5d1;border-radius:30px;background:var(--soft);color:var(--deep);font-family:inherit;font-weight:700;font-size:11px;padding:8px 12px;cursor:pointer;min-height:36px}
+.magic-card button:hover{background:var(--rose);color:white}
+.magic-card button:focus-visible,.magic-card input:focus-visible{outline:3px solid #e9a9bd;outline-offset:2px}
+.magic-card input{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);font:12px inherit;text-align:center}
+.magic-result{font-size:11px;color:var(--muted);line-height:1.8;margin:0;min-height:22px;overflow-wrap:anywhere}
+body.calm-mode .ambient,body.calm-mode .hero:before,body.calm-mode .hero:after{opacity:0}
+body.calm-mode .person-card,body.calm-mode .reason-card,body.calm-mode .magic-card{box-shadow:none}
+.party-flash{animation:partyFlash .7s ease 3}
+@keyframes partyFlash{50%{filter:saturate(1.7) brightness(1.08)}}
+@media(max-width:850px){.magic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.magic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.magic-strip{padding:18px 0 25px}.magic-card{padding:14px 9px}.magic-strip-heading{font-size:13px}}
+@media(max-width:350px){.magic-grid{gap:7px}.magic-card h3{font-size:12px}.magic-card button{font-size:10px;padding:7px 9px}}
+@media print{.site-header,.magic-strip,.surprise-section,.closing,.site-footer,.ambient{display:none!important}.letter-card{box-shadow:none;border:0}.letter-card p{color:#222!important}}
