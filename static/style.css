@@ -363,15 +363,15 @@ body.heart-celebration::after {
   position:fixed; inset:0; z-index:1000000; overflow:hidden;
   pointer-events:none; isolation:isolate;
   background:
-    radial-gradient(circle at 50% 48%,rgba(255,244,249,.42),transparent 43%),
-    linear-gradient(135deg,rgba(255,222,235,.16),rgba(226,111,151,.22));
-  animation:heartScreenGlow 4.9s ease both;
+    radial-gradient(circle at 50% 48%,rgba(255,244,249,.34),transparent 43%),
+    linear-gradient(135deg,rgba(255,222,235,.12),rgba(226,111,151,.17));
+  animation:heartScreenGlow 3.8s ease both;
 }
 .screen-heart {
   position:absolute; display:block; line-height:1;
   opacity:0; will-change:transform,opacity;
   color:#d94f7d;
-  text-shadow:0 5px 22px rgba(151,42,87,.3),0 0 34px rgba(255,255,255,.55);
+  text-shadow:0 3px 12px rgba(151,42,87,.22);
   animation:heartScreenFloat var(--duration,3s) cubic-bezier(.16,.72,.24,1) both;
 }
 .screen-heart:nth-child(4n) { color:#f39ab7; }
