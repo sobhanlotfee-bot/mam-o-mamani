@@ -29,6 +29,27 @@ def telegram_call(method, payload):
         return None
 
 
+def register_telegram_webhook():
+    """Register this service as the bot webhook on startup, without exposing secrets."""
+    if not TELEGRAM_API:
+        logging.warning("Telegram webhook not registered: bot token is missing")
+        return
+    payload = {
+        "url": f"{SITE_URL}/telegram-webhook",
+        "allowed_updates": ["message", "callback_query"],
+    }
+    if WEBHOOK_SECRET:
+        payload["secret_token"] = WEBHOOK_SECRET
+    result = telegram_call("setWebhook", payload)
+    if result and result.get("ok"):
+        logging.info("Telegram webhook registered successfully")
+    else:
+        logging.error("Telegram webhook registration did not succeed")
+
+
+register_telegram_webhook()
+
+
 def send_message(chat_id, text, keyboard=None):
     payload = {"chat_id": chat_id, "text": text}
     if keyboard:
