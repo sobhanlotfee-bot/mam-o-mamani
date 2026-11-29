@@ -157,3 +157,14 @@ body.calm-mode .person-card,body.calm-mode .reason-card,body.calm-mode .magic-ca
 @media(max-width:600px){.magic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.magic-strip{padding:18px 0 25px}.magic-card{padding:14px 9px}.magic-strip-heading{font-size:13px}}
 @media(max-width:350px){.magic-grid{gap:7px}.magic-card h3{font-size:12px}.magic-card button{font-size:10px;padding:7px 9px}}
 @media print{.site-header,.magic-strip,.surprise-section,.closing,.site-footer,.ambient{display:none!important}.letter-card{box-shadow:none;border:0}.letter-card p{color:#222!important}}
+
+
+/* Mother's Day story cards */
+.mothers-day-section { padding-top: 72px; padding-bottom: 72px; }
+.mothers-day-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+.mother-day-card { background: rgba(255,255,255,.78); border: 1px solid rgba(198,92,123,.14); border-radius: 22px; padding: 24px; box-shadow: 0 12px 32px rgba(120,65,85,.06); }
+.mother-day-card .day-icon { display: block; font-size: 30px; margin-bottom: 12px; }
+.mother-day-card h3 { margin: 0 0 12px; color: var(--text, #633d4b); font-size: 18px; }
+.mother-day-card p { margin: 0; line-height: 2; color: var(--muted, #765c66); }
+.mothers-day-note { text-align: center; margin: 24px auto 0; line-height: 2; color: var(--muted, #765c66); }
+@media (max-width: 760px) { .mothers-day-grid { grid-template-columns: 1fr; } .mother-day-card { padding: 20px; } }
