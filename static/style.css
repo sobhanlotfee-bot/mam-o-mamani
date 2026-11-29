@@ -963,3 +963,17 @@ body:not(.dark) .theme-toggle{background:#f4dce5!important;border-color:#dfbdca!
 /* Visible music controls for the gift song */
 .gift-audio { display: none; }
 .audio-status { margin: 6px auto 0; text-align: center; color: var(--muted, #765d6c); font-size: .9rem; }
+
+
+/* Music permission prompt */
+.music-consent{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px;background:rgba(48,28,43,.48);backdrop-filter:blur(7px)}
+.music-consent[hidden]{display:none}
+.music-consent-card{width:min(100%,420px);padding:30px 24px;text-align:center;border:1px solid #e6bfd0;border-radius:26px;background:linear-gradient(145deg,#fff8f6,#f4dce7 58%,#eadff0);box-shadow:0 24px 70px rgba(66,35,55,.24);color:#49323f}
+.music-consent-icon{font-size:2.5rem;margin-bottom:10px}
+.music-consent-card h2{margin:0 0 10px;font-size:1.35rem;color:#713650}
+.music-consent-card p{margin:0 0 22px;line-height:1.9;color:#765d6c}
+.music-consent-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.music-consent-actions button{border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}
+.music-yes{background:linear-gradient(115deg,#b84672,#80527f);color:#fff;box-shadow:0 8px 18px rgba(128,54,91,.2)}
+.music-no{background:#fff7f5;color:#713650;border:1px solid #dfbdca!important}
+.music-consent-actions button:focus-visible{outline:3px solid #9a5c83;outline-offset:3px}
