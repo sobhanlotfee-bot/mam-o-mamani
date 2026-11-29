@@ -5,6 +5,29 @@ const loveCount = document.getElementById("loveCount");
 const themeToggle = document.getElementById("themeToggle");
 const giftAudio = document.getElementById("giftAudio");
 const audioStatus = document.getElementById("audioStatus");
+
+// Try to start the gift song as soon as the page opens.
+// Browsers may block audible autoplay; if so, retry on the visitor's first interaction.
+function tryAutoplayGiftSong() {
+  if (!giftAudio || !giftAudio.paused) return;
+  giftAudio.play().then(() => {
+    if (audioStatus) audioStatus.textContent = "آهنگ از لحظه‌ی ورود پخش شد 💗";
+    document.removeEventListener("pointerdown", retryGiftSong);
+    document.removeEventListener("keydown", retryGiftSong);
+  }).catch(() => {
+    if (audioStatus) audioStatus.textContent = "برای شروع آهنگ، یک‌بار صفحه را لمس کنید. 💗";
+  });
+}
+function retryGiftSong() {
+  tryAutoplayGiftSong();
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", tryAutoplayGiftSong, { once: true });
+} else {
+  tryAutoplayGiftSong();
+}
+document.addEventListener("pointerdown", retryGiftSong);
+document.addEventListener("keydown", retryGiftSong);
 const persianDigits = value => String(value).replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
 
 surpriseButton?.addEventListener("click", () => {
