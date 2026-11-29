@@ -103,6 +103,8 @@
         <h2>حاضرید هدیه‌مو باز کنید؟</h2>
         <p>این دکمه رو بزنید؛ یه پیام مخصوص فقط برای شما دوتاست.</p>
         <button class="surprise-button" id="surpriseButton" type="button">باز کردن هدیه <span>♡</span></button>
+        <audio class="gift-audio" id="giftAudio" controls preload="none" aria-label="آهنگ هدیه"><source src="{{ url_for('static', filename='mom-song.mp3') }}" type="audio/mpeg">مرورگر شما از پخش صوت پشتیبانی نمی‌کند.</audio>
+        <p class="audio-status" id="audioStatus" aria-live="polite">اگر آهنگ خودکار پخش نشد، دکمه‌ی پخش را بزنید.</p>
         <div class="surprise-message" id="surpriseMessage" hidden>
           <div class="big-heart">💗</div>
           <h3>مامان و مامانیِ من!</h3>
