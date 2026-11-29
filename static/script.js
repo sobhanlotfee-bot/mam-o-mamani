@@ -3,10 +3,13 @@ const surpriseMessage = document.getElementById("surpriseMessage");
 const loveButton = document.getElementById("loveButton");
 const loveCount = document.getElementById("loveCount");
 const themeToggle = document.getElementById("themeToggle");
+const giftAudio = new Audio("/static/mom-song.mp3");
 const persianDigits = value => String(value).replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
 
 surpriseButton?.addEventListener("click", () => {
   if (!surpriseMessage || !surpriseButton) return;
+  giftAudio.currentTime = 0;
+  giftAudio.play().catch(() => {});
   surpriseMessage.hidden = false;
   surpriseButton.textContent = "هدیه باز شد 💗";
   surpriseButton.disabled = true;
