@@ -40,3 +40,76 @@ body.dark .site-header{background:#211820ed;border-color:var(--line)}body.dark .
 @media(max-width:680px){.site-header{height:66px;padding:0 5%}.site-header nav{gap:12px}.site-header nav a{font-size:11px}.brand{font-size:14px}.theme-toggle{width:35px;height:35px}.hero{min-height:590px;padding:65px 16px}.hero-note,.scroll-hint{display:none}.section{padding:68px 0}.people-grid{grid-template-columns:1fr;gap:14px}.person-card{padding:27px 23px}.reasons-section{padding-top:10px}.reason-grid{grid-template-columns:1fr;gap:11px}.reason-card{padding:19px}.letter-card{padding:34px 22px}.surprise-section{padding-bottom:65px}}
 @media(max-width:390px){.site-header nav{gap:8px}.site-header nav a{font-size:10px}.brand span{max-width:105px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Mobile-first refinements */
+@media (max-width: 680px) {
+  html { scroll-padding-top: 112px; }
+  body { min-width: 320px; }
+  .site-header {
+    height: auto;
+    min-height: 66px;
+    padding: 10px 4%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand theme" "nav nav";
+    gap: 8px 10px;
+  }
+  .brand { grid-area: brand; min-width: 0; font-size: 14px; }
+  .theme-toggle { grid-area: theme; flex: none; }
+  .site-header nav {
+    grid-area: nav;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 18px;
+    padding: 2px 0 3px;
+  }
+  .site-header nav a { font-size: 11px; white-space: nowrap; padding: 2px 0; }
+  .hero { min-height: 560px; padding: 56px 18px 70px; }
+  .hero-content { width: 100%; }
+  .hero-flower { font-size: 56px; margin-top: 14px; }
+  h1 { font-size: clamp(42px, 12vw, 62px); }
+  .hero-names { font-size: clamp(19px, 6vw, 25px); }
+  .hero-copy { font-size: 13px; line-height: 2; }
+  .primary-link { min-height: 46px; padding: 10px 19px; }
+  .section { width: min(100% - 34px, 520px); padding: 58px 0; }
+  .section-heading { margin-bottom: 25px; }
+  .section-heading h2, .letter-card h2, .gift-card h2, .closing h2 {
+    font-size: clamp(22px, 6vw, 29px);
+    line-height: 1.6;
+  }
+  .section-heading p { font-size: 12px; line-height: 1.9; }
+  .people-grid, .reason-grid { grid-template-columns: minmax(0, 1fr); }
+  .person-card { padding: 25px 20px; }
+  .person-card p, .reason-card p { font-size: 13px; line-height: 2; }
+  .reason-card { padding: 18px 16px; }
+  .quote-section { padding: 42px 18px; }
+  .quote-section p { font-size: 19px; line-height: 1.9; }
+  .letter-section { padding-top: 58px; padding-bottom: 45px; }
+  .letter-card { padding: 30px 20px; border-radius: 22px; }
+  .letter-card > p { font-size: 13px; line-height: 2.15; text-align: justify; }
+  .surprise-section { padding: 10px 17px 58px; }
+  .gift-card { padding: 30px 18px; border-radius: 22px; }
+  .gift-card > p { font-size: 13px; line-height: 1.9; }
+  .surprise-button, .love-button { min-height: 48px; padding: 12px 23px; font-size: 14px; }
+  .surprise-message { padding: 18px 15px; }
+  .surprise-message p { font-size: 13px; line-height: 2; }
+  .closing { padding: 12px 18px 55px; }
+  .site-footer { padding: 23px 14px 28px; }
+}
+@media (max-width: 380px) {
+  .site-header nav { gap: 4px 12px; }
+  .site-header nav a { font-size: 10px; }
+  .hero { min-height: 530px; }
+  .eyebrow { font-size: 10px; }
+  .hero-copy br { display: none; }
+  .section { width: calc(100% - 28px); }
+  .person-card { padding-inline: 17px; }
+}
+@media (hover: none) {
+  .person-card:hover, .reason-card:hover, .primary-link:hover,
+  .surprise-button:hover, .love-button:hover { transform: none; }
+}
