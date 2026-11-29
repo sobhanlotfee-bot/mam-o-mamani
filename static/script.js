@@ -11,7 +11,6 @@ surpriseButton?.addEventListener("click", () => {
   surpriseButton.textContent = "هدیه باز شد 💗";
   surpriseButton.disabled = true;
   surpriseButton.setAttribute("aria-expanded", "true");
-  surpriseMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
   burstHearts(16);
 });
 
@@ -19,7 +18,7 @@ let hearts = 0;
 loveButton?.addEventListener("click", () => {
   hearts += 1;
   if (loveCount) loveCount.textContent = "قلب‌های من: " + persianDigits(hearts);
-  burstHearts(6);
+  fullScreenHeartStorm();
 });
 
 themeToggle?.addEventListener("click", () => {
@@ -27,6 +26,59 @@ themeToggle?.addEventListener("click", () => {
   themeToggle.textContent = dark ? "☀" : "☾";
   themeToggle.setAttribute("aria-label", dark ? "فعال کردن حالت روشن" : "فعال کردن حالت تاریک");
 });
+
+// Full-screen heart celebration for the final love button.
+function fullScreenHeartStorm() {
+  const layer = document.createElement("div");
+  layer.className = "heart-storm";
+  layer.setAttribute("aria-hidden", "true");
+  const symbols = ["♥", "♡", "💗", "💖", "💕"];
+  for (let i = 0; i < 72; i += 1) {
+    const heart = document.createElement("span");
+    heart.className = "storm-heart";
+    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    heart.style.left = (Math.random() * 100) + "vw";
+    heart.style.setProperty("--drift", ((Math.random() - .5) * 180) + "px");
+    heart.style.setProperty("--spin", ((Math.random() - .5) * 90) + "deg");
+    heart.style.animationDelay = (Math.random() * 850) + "ms";
+    heart.style.fontSize = (18 + Math.random() * 34) + "px";
+    layer.appendChild(heart);
+  }
+  document.body.appendChild(layer);
+  document.body.classList.add("heart-celebration");
+  window.setTimeout(() => {
+    layer.remove();
+    document.body.classList.remove("heart-celebration");
+  }, 3400);
+}
+
+// Cinematic scene reveals: each section enters gently from above as it comes into view.
+function enableCinematicReveals() {
+  const targets = document.querySelectorAll(
+    "main > section, .section-heading, .person-card, .mother-day-card, .letter-card, .gift-card, .fun-card, .closing-card, .quote-section > *"
+  );
+  targets.forEach((node, index) => {
+    node.classList.add("cinema-reveal");
+    node.style.setProperty("--cinema-delay", Math.min(index % 4, 3) * 95 + "ms");
+  });
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach(node => node.classList.add("cinema-visible"));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("cinema-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+  targets.forEach(node => observer.observe(node));
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", enableCinematicReveals, { once: true });
+} else {
+  enableCinematicReveals();
+}
 
 function burstHearts(amount) {
   const symbols = ["♥", "♡", "💗", "✿"];
