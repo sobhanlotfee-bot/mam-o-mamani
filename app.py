@@ -94,35 +94,50 @@ def ask_stage(chat_id, stage, message_id=None):
     challenge_state[chat_id] = stage
     if stage == 1:
         text = (
-            "مرحله‌ی اول 🧠 | آزمایش سه کلید\\n"
-            "بیرون اتاقی سه کلید وجود دارد و داخل اتاق فقط یک لامپ خاموش است. "
-            "فقط یک‌بار اجازه داری وارد اتاق شوی. چطور می‌فهمی کدام کلید لامپ را روشن می‌کند؟"
+            "مرحله‌ی اول 🌍 | اطلاعات عمومی\\n"
+            "نماد شیمیایی Au مربوط به کدام عنصر است؟"
         )
         keyboard = [
-            [{"text": "یکی را چند دقیقه روشن می‌گذارم، خاموش می‌کنم؛ دومی را روشن می‌کنم و وارد می‌شوم", "callback_data": "s1:yes"}],
-            [{"text": "هر سه کلید را هم‌زمان روشن می‌کنم", "callback_data": "s1:no1"}],
-            [{"text": "هر کلید را یک‌بار سریع می‌زنم و وارد می‌شوم", "callback_data": "s1:no2"}],
+            [{"text": "نقره", "callback_data": "s1:no1"}, {"text": "طلا", "callback_data": "s1:yes"}],
+            [{"text": "مس", "callback_data": "s1:no2"}],
         ]
     elif stage == 2:
         text = (
-            "مرحله‌ی دوم 🔢 | الگوی پنهان\\n"
-            "عدد بعدی این دنباله چیست؟\\n"
-            "۲، ۶، ۱۲، ۲۰، ۳۰، ؟"
+            "مرحله‌ی دوم 🧠 | دقت و استدلال\\n"
+            "در یک مسابقه، از نفر دوم سبقت می‌گیری. حالا در چه رتبه‌ای هستی؟"
         )
         keyboard = [
-            [{"text": "۳۶", "callback_data": "s2:no1"}, {"text": "۴۰", "callback_data": "s2:no2"}],
-            [{"text": "۴۲", "callback_data": "s2:yes"}, {"text": "۴۸", "callback_data": "s2:no3"}],
+            [{"text": "نفر اول", "callback_data": "s2:no1"}, {"text": "نفر دوم", "callback_data": "s2:yes"}],
+            [{"text": "نفر سوم", "callback_data": "s2:no2"}],
+        ]
+    elif stage == 3:
+        text = (
+            "مرحله‌ی سوم 📜 | تاریخ ایران\\n"
+            "فرمان مشروطیت در ایران در زمان کدام پادشاه قاجار صادر شد؟"
+        )
+        keyboard = [
+            [{"text": "ناصرالدین‌شاه", "callback_data": "s3:no1"}],
+            [{"text": "مظفرالدین‌شاه", "callback_data": "s3:yes"}, {"text": "محمدعلی‌شاه", "callback_data": "s3:no2"}],
+        ]
+    elif stage == 4:
+        text = (
+            "مرحله‌ی چهارم 🎂 | رمز تولدها\\n"
+            "کدام گزینه تاریخ تولد مامان و مامانی را درست نشان می‌دهد؟"
+        )
+        keyboard = [
+            [{"text": "مامان: ۶ تیر ۱۳۶۱ | مامانی: ۲۰ تیر ۱۳۳۸", "callback_data": "s4:yes"}],
+            [{"text": "مامان: ۲۰ تیر ۱۳۳۸ | مامانی: ۶ تیر ۱۳۶۱", "callback_data": "s4:no1"}],
+            [{"text": "مامان: ۶ خرداد ۱۳۶۱ | مامانی: ۲۰ خرداد ۱۳۳۸", "callback_data": "s4:no2"}],
         ]
     else:
         text = (
-            "مرحله‌ی سوم 🔐 | جعبه‌های اشتباه\\n"
-            "سه جعبه داری: یکی فقط سیب، یکی فقط پرتقال و یکی ترکیبی از هر دو. "
-            "روی جعبه‌ها نوشته شده «سیب»، «پرتقال» و «مخلوط»، اما هر سه برچسب اشتباه‌اند. "
-            "با بیرون آوردن فقط یک میوه از یک جعبه، از کدام جعبه باید برداری تا بتوانی برچسب هر سه را درست کنی؟"
+            "مرحله‌ی پنجم 🔐 | دقت آخر\\n"
+            "روز تولد مامان ششم تیر و روز تولد مامانی بیستم تیر است. "
+            "چند روز بین شماره‌ی روزهای تولدشان فاصله است؟"
         )
         keyboard = [
-            [{"text": "جعبه‌ی «سیب»", "callback_data": "s3:no1"}, {"text": "جعبه‌ی «پرتقال»", "callback_data": "s3:no2"}],
-            [{"text": "جعبه‌ی «مخلوط»", "callback_data": "s3:yes"}],
+            [{"text": "۱۲ روز", "callback_data": "s5:no1"}, {"text": "۱۴ روز", "callback_data": "s5:yes"}],
+            [{"text": "۱۶ روز", "callback_data": "s5:no2"}],
         ]
     if message_id:
         edit_message(chat_id, message_id, text, keyboard)
@@ -145,13 +160,13 @@ def handle_callback(callback):
         ask_stage(chat_id, 1, message_id)
         return
 
-    if data in ("s1:yes", "s2:yes", "s3:yes"):
+    if data in ("s1:yes", "s2:yes", "s3:yes", "s4:yes", "s5:yes"):
         stage = int(data[1])
         if challenge_state.get(chat_id) != stage:
             answer_callback(callback_id, "این مرحله الان فعال نیست؛ از /start شروع کن.")
             return
         answer_callback(callback_id, "آفرین! جواب درست بود 💗")
-        if stage < 3:
+        if stage < 5:
             ask_stage(chat_id, stage + 1, message_id)
         else:
             challenge_state[chat_id] = 4
