@@ -32,16 +32,21 @@ function fullScreenHeartStorm() {
   const layer = document.createElement("div");
   layer.className = "heart-storm";
   layer.setAttribute("aria-hidden", "true");
-  const symbols = ["♥", "♡", "💗", "💖", "💕"];
-  for (let i = 0; i < 72; i += 1) {
+  const symbols = ["♥", "♡", "💗", "💖", "💕", "💞"];
+  // A full-screen radial burst followed by a second wave of falling hearts.
+  for (let i = 0; i < 118; i += 1) {
     const heart = document.createElement("span");
-    heart.className = "storm-heart";
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 18 + Math.random() * 58;
+    heart.className = "storm-heart " + (i % 3 === 0 ? "storm-fall" : "storm-burst");
     heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    heart.style.left = (Math.random() * 100) + "vw";
-    heart.style.setProperty("--drift", ((Math.random() - .5) * 180) + "px");
-    heart.style.setProperty("--spin", ((Math.random() - .5) * 90) + "deg");
-    heart.style.animationDelay = (Math.random() * 850) + "ms";
-    heart.style.fontSize = (18 + Math.random() * 34) + "px";
+    heart.style.left = "50%";
+    heart.style.top = "50%";
+    heart.style.setProperty("--x", (Math.cos(angle) * distance) + "vw");
+    heart.style.setProperty("--y", (Math.sin(angle) * distance) + "vh");
+    heart.style.setProperty("--spin", ((Math.random() - .5) * 720) + "deg");
+    heart.style.animationDelay = (Math.random() * 650) + "ms";
+    heart.style.fontSize = (18 + Math.random() * 38) + "px";
     layer.appendChild(heart);
   }
   document.body.appendChild(layer);
@@ -49,7 +54,7 @@ function fullScreenHeartStorm() {
   window.setTimeout(() => {
     layer.remove();
     document.body.classList.remove("heart-celebration");
-  }, 3400);
+  }, 3600);
 }
 
 // Cinematic scene reveals: each section enters gently from above as it comes into view.
