@@ -431,3 +431,128 @@ img, video, textarea, input { max-width:100%; }
 /* The old celebration border could look like a stray pink line on some phones.
    The new full-screen heart layer already supplies the glow, so remove that border. */
 body.heart-celebration::after { content:none !important; display:none !important; }
+
+
+/* Elegant feminine palette: rose, mauve, lilac and warm ivory */
+:root {
+  color-scheme: light;
+  --bg: #fff9f6;
+  --paper: #fffefd;
+  --ink: #59434f;
+  --muted: #927d88;
+  --rose: #bd718d;
+  --deep: #765267;
+  --line: #efdae3;
+  --soft: #f9edf1;
+  --shadow: 0 18px 55px rgba(117, 75, 96, .09);
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(239, 218, 235, .38), transparent 34%),
+    radial-gradient(ellipse at 90% 58%, rgba(250, 226, 220, .34), transparent 32%),
+    var(--bg);
+}
+.ambient-one { background: #e8c9dc; opacity: .38; }
+.ambient-two { background: #f1d8ce; opacity: .38; }
+.site-header {
+  background: rgba(255, 249, 246, .92);
+  border-bottom-color: #efdae3;
+}
+.brand, .eyebrow, .card-label, .person-sign { color: var(--rose); }
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(247, 224, 235, .88), transparent 59%),
+    linear-gradient(145deg, #fff9f6, #fbf0f1 58%, #f5edf6);
+}
+.hero:before, .hero:after { color: #c99bb4; opacity: .25; }
+h1, .section-heading h2, .letter-card h2, .gift-card h2,
+.closing h2, .person-card h3, .reason-card h3, .fun-card h3 {
+  color: var(--deep);
+}
+.mom-card {
+  background: linear-gradient(145deg, #fffefd 18%, #f9eaf0 100%);
+}
+.grandma-card {
+  background: linear-gradient(145deg, #fffefd 18%, #f8f0e8 100%);
+}
+.person-card, .reason-card, .mother-day-card, .letter-card, .fun-card {
+  border-color: rgba(189, 113, 141, .2);
+  box-shadow: 0 15px 42px rgba(117, 75, 96, .065);
+}
+.quote-section {
+  background: linear-gradient(115deg, #f7e8ef, #f5edf5 52%, #fbefe8);
+  border-color: #eedce5;
+}
+.quote-mark { color: #c89bb2; }
+.gift-card {
+  background: linear-gradient(145deg, #fffefd, #f8eaf0 60%, #f5edf5);
+}
+.surprise-button {
+  background: linear-gradient(120deg, #bd718d, #a96d91);
+  box-shadow: 0 9px 22px rgba(169, 109, 145, .22);
+}
+.surprise-button:hover { background: #9f607e; }
+.closing-card {
+  background: linear-gradient(145deg, #fffefd, #f8edf2 58%, #f3edf6);
+  border-color: #ead5e0;
+}
+.closing .love-button {
+  color: #a85f7d;
+  border-color: #e8cbd8;
+  background: rgba(255,255,255,.82);
+}
+.closing .love-count { background: rgba(255,255,255,.78); }
+.site-footer {
+  background: linear-gradient(110deg, #f7e9ef, #f4edf5, #fbefe8);
+  border-top-color: #ead7e1;
+}
+.greeting-preview, .photo-frame {
+  background: #f8eef3;
+  border-color: #e4bfd0;
+}
+.fun-card button, .upload-label, .magic-card button {
+  background: #f7edf2;
+  border-color: #e8cbd8;
+  color: #765267;
+}
+.fun-card button:hover, .upload-label:hover, .magic-card button:hover {
+  background: #bd718d;
+  color: #fff;
+}
+body.dark {
+  --bg: #241d27;
+  --paper: #332936;
+  --ink: #f5eaf0;
+  --muted: #c4aebb;
+  --rose: #e0a0b8;
+  --deep: #f0cddd;
+  --line: #594253;
+  --soft: #423342;
+  --shadow: 0 18px 55px rgba(0,0,0,.24);
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(107, 68, 96, .22), transparent 34%),
+    radial-gradient(ellipse at 90% 58%, rgba(120, 78, 83, .16), transparent 32%),
+    var(--bg);
+}
+body.dark .site-header { background: rgba(36, 29, 39, .93); }
+body.dark .hero {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(100, 62, 86, .55), transparent 60%),
+    linear-gradient(145deg, #29202b, #332633 58%, #2c2636);
+}
+body.dark .mom-card, body.dark .grandma-card,
+body.dark .quote-section, body.dark .gift-card,
+body.dark .closing-card, body.dark .site-footer {
+  background: linear-gradient(145deg, #332936, #3b2d3b);
+  border-color: var(--line);
+}
+body.dark .greeting-preview, body.dark .photo-frame,
+body.dark .fun-card button, body.dark .upload-label,
+body.dark .magic-card button {
+  background: #493849;
+  border-color: #684c62;
+  color: #f0cddd;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero:before, .hero:after { animation: none; }
+}
