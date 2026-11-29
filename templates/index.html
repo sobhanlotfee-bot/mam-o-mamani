@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5f7">
+  <meta name="description" content="یک هدیه کوچک و پر از عشق برای مامان و مامانی">
+  <title>دو فرشته من | مامان و مامانی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="petals" aria-hidden="true">✿　❀　　 ✿　　❀　 ✿</div>
+  <main class="page">
+    <nav class="topline"><span>با تمام عشق دنیا</span><span>♡</span></nav>
+
+    <section class="hero">
+      <div class="eyebrow">برای دو نفر از عزیزترین آدم‌های زندگی‌ام</div>
+      <div class="flower" aria-hidden="true">🌷</div>
+      <h1>دو فرشته‌ی من</h1>
+      <p class="names">مامان <span>و</span> مامانی فاطمه</p>
+      <p class="intro">این گوشه‌ی کوچیک از دنیا رو فقط برای شما ساختم؛<br>برای اینکه بدونید چقدر دوستتون دارم.</p>
+      <a class="scroll-link" href="#letter">نامه‌ی من به شما <span>↓</span></a>
+    </section>
+
+    <section class="letter card" id="letter">
+      <div class="section-mark">♡</div>
+      <p class="kicker">از ته قلبم</p>
+      <h2>مامان جان و مامانی عزیزم...</h2>
+      <p>شاید هیچ کلمه‌ای نتونه اندازه‌ی محبتی رو که به شما دارم بیان کنه. شما با مهربونی‌هاتون، با حرف‌هاتون و با بودنتون، دنیا رو برام قشنگ‌تر می‌کنید.</p>
+      <p>ممنونم برای همه‌ی لحظه‌هایی که کنارم بودید، برای دلگرمی‌هاتون و برای عشقی که همیشه بهم هدیه می‌دید.</p>
+      <p class="signature">دوستتون دارم، بیشتر از چیزی که بشه نوشت. <span>♥</span></p>
+    </section>
+
+    <section class="reasons">
+      <p class="kicker">چند دلیل از بی‌نهایت دلیل</p>
+      <h2>چرا شما خاصید؟</h2>
+      <div class="reason-grid">
+        <article class="reason"><span>🌸</span><h3>مهربونی‌تون</h3><p>که همیشه دلم رو آروم می‌کنه.</p></article>
+        <article class="reason"><span>☀️</span><h3>بودنتون</h3><p>که خونه رو پر از گرما می‌کنه.</p></article>
+        <article class="reason"><span>💗</span><h3>عشق‌تون</h3><p>که قشنگ‌ترین هدیه‌ی زندگی منه.</p></article>
+      </div>
+    </section>
+
+    <section class="surprise card">
+      <div class="surprise-icon">🎁</div>
+      <h2>یه سورپرایز کوچولو!</h2>
+      <p>روی دکمه بزنید تا یه پیام مخصوص براتون باز بشه.</p>
+      <button id="surpriseButton" type="button">باز کردن سورپرایز</button>
+      <p id="surpriseMessage" class="surprise-message" hidden>مامان و مامانی، شما دو تا از قشنگ‌ترین نعمت‌های زندگی من هستید. روزتون مبارک! 💐</p>
+    </section>
+
+    <footer>
+      <div>با عشق، برای همیشه</div>
+      <strong>مامان و مامانی، روزتون مبارک</strong>
+      <span>♡</span>
+    </footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
