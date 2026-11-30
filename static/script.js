@@ -1,5 +1,10 @@
 const surpriseButton = document.getElementById("surpriseButton");
-const surpriseMessage = document.getElementById("surpriseMessage");
+const giftRecipient = document.getElementById("giftRecipient");
+const giftReveal = document.getElementById("giftReveal");
+const giftRevealArt = document.getElementById("giftRevealArt");
+const giftRevealTitle = document.getElementById("giftRevealTitle");
+const giftRevealText = document.getElementById("giftRevealText");
+const giftBackButton = document.getElementById("giftBackButton");
 const loveButton = document.getElementById("loveButton");
 const loveCount = document.getElementById("loveCount");
 const themeToggle = document.getElementById("themeToggle");
@@ -37,12 +42,35 @@ musicNo?.addEventListener("click", closeMusicConsent);
 const persianDigits = value => String(value).replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
 
 surpriseButton?.addEventListener("click", () => {
-  if (!surpriseMessage || !surpriseButton) return;
-  surpriseMessage.hidden = false;
-  surpriseButton.textContent = "هدیه باز شد 💗";
+  if (!giftRecipient || !surpriseButton) return;
+  giftRecipient.hidden = false;
+  if (giftReveal) giftReveal.hidden = true;
+  surpriseButton.textContent = "هدیه‌ات رو انتخاب کن 💗";
   surpriseButton.disabled = true;
   surpriseButton.setAttribute("aria-expanded", "true");
-  burstHearts(16);
+  burstHearts(10);
+});
+
+document.querySelectorAll(".recipient-option").forEach(button => {
+  button.addEventListener("click", () => {
+    const recipient = button.dataset.recipient;
+    const isMom = recipient === "mom";
+    if (!giftReveal || !giftRevealArt || !giftRevealTitle || !giftRevealText) return;
+    giftRecipient.hidden = true;
+    giftReveal.hidden = false;
+    giftRevealArt.className = "gift-reveal-art " + (isMom ? "gift-for-mom" : "gift-for-mamani");
+    giftRevealArt.textContent = isMom ? "🌷🎀💝" : "🦋🌼🎁";
+    giftRevealTitle.textContent = isMom ? "هدیه‌ی مخصوص مامان 🌷" : "هدیه‌ی مخصوص مامانی 🦋";
+    giftRevealText.textContent = isMom
+      ? "این هدیه فقط برای توئه مامان جان؛ با تمام عشق من. 💗"
+      : "این هدیه فقط برای توئه مامانی جان؛ با تمام عشق من. 💗";
+    burstHearts(16);
+  });
+});
+
+giftBackButton?.addEventListener("click", () => {
+  if (giftReveal) giftReveal.hidden = true;
+  if (giftRecipient) giftRecipient.hidden = false;
 });
 
 let hearts = 0;
