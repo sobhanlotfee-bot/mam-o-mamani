@@ -106,10 +106,19 @@
         <button class="surprise-button" id="surpriseButton" type="button">باز کردن هدیه <span>♡</span></button>
         <audio class="gift-audio" id="giftAudio" autoplay preload="auto" fetchpriority="high" aria-label="آهنگ هدیه"><source src="{{ url_for('static', filename='mom-song.mp3') }}" type="audio/mpeg">مرورگر شما از پخش صوت پشتیبانی نمی‌کند.</audio>
         <p class="audio-status" id="audioStatus" aria-live="polite" hidden></p>
-        <div class="surprise-message" id="surpriseMessage" hidden>
-          <div class="big-heart">💗</div>
-          <h3>مامان و مامانیِ من!</h3>
-          <p>شما دوتا قشنگ‌ترین اتفاقای زندگی منید. فقط همیشه بخندید و سالم باشید؛ منم تا خودِ بی‌نهایت دوستتون دارم! 💐</p>
+        <div class="gift-recipient" id="giftRecipient" hidden>
+          <h3>این هدیه برای کیه؟ 💗</h3>
+          <p>اسمت رو انتخاب کن تا هدیه‌ی مخصوص خودت رو ببینی.</p>
+          <div class="gift-recipient-options">
+            <button type="button" class="recipient-option mom-option" data-recipient="mom">مامان 🌷</button>
+            <button type="button" class="recipient-option mamani-option" data-recipient="mamani">مامانی 🦋</button>
+          </div>
+        </div>
+        <div class="gift-reveal" id="giftReveal" hidden aria-live="polite">
+          <div class="gift-reveal-art" id="giftRevealArt" role="img" aria-label="تصویر هدیه"></div>
+          <h3 id="giftRevealTitle"></h3>
+          <p id="giftRevealText"></p>
+          <button type="button" class="gift-back-button" id="giftBackButton">انتخاب دوباره</button>
         </div>
       </div>
     </section>
