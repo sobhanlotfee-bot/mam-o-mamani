@@ -59,7 +59,11 @@ document.querySelectorAll(".recipient-option").forEach(button => {
     giftRecipient.hidden = true;
     giftReveal.hidden = false;
     giftRevealArt.className = "gift-reveal-art " + (isMom ? "gift-for-mom" : "gift-for-mamani");
-    giftRevealArt.textContent = isMom ? "🌷🎀💝" : "🦋🌼🎁";
+    const giftImage = document.createElement("img");
+    giftImage.src = isMom ? "/static/mom-gift.jpg.png" : "/static/mamani-gift.jpg.jpg";
+    giftImage.alt = isMom ? "هدیه‌ی مخصوص مامان" : "هدیه‌ی مخصوص مامانی";
+    giftImage.loading = "eager";
+    giftRevealArt.replaceChildren(giftImage);
     giftRevealTitle.textContent = isMom ? "هدیه‌ی مخصوص مامان 🌷" : "هدیه‌ی مخصوص مامانی 🦋";
     giftRevealText.textContent = isMom
       ? "این هدیه فقط برای توئه مامان جان؛ با تمام عشق من. 💗"
