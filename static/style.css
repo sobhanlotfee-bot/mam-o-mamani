@@ -994,3 +994,16 @@ body:not(.dark) .theme-toggle{background:#f4dce5!important;border-color:#dfbdca!
 .gift-for-mamani{background:radial-gradient(circle at 30% 30%,#fffaf1,#e9d9ef 65%,#d9c5e5)}
 .gift-back-button{min-width:0;background:#f1dce5;color:#713650;font-size:13px}
 @media(max-width:520px){.gift-recipient,.gift-reveal{padding:21px 14px}.recipient-option{min-width:125px;padding:11px 18px}}
+
+/* Personalized gift reveal images */
+.gift-reveal-art { overflow:hidden; }
+.gift-reveal-art img {
+  display:block;
+  width:100%;
+  max-width:100%;
+  max-height:420px;
+  height:auto;
+  object-fit:contain;
+  border-radius:18px;
+  margin:0 auto;
+}
