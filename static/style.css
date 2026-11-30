@@ -977,3 +977,20 @@ body:not(.dark) .theme-toggle{background:#f4dce5!important;border-color:#dfbdca!
 .music-yes{background:linear-gradient(115deg,#b84672,#80527f);color:#fff;box-shadow:0 8px 18px rgba(128,54,91,.2)}
 .music-no{background:#fff7f5;color:#713650;border:1px solid #dfbdca!important}
 .music-consent-actions button:focus-visible{outline:3px solid #9a5c83;outline-offset:3px}
+
+
+/* Separate recipient choice and personalized gift reveal */
+.gift-recipient,.gift-reveal{max-width:560px;margin:26px auto 0;padding:25px 22px;border:1px solid var(--line);border-radius:24px;background:rgba(255,248,245,.78);box-shadow:0 16px 38px rgba(113,54,80,.10);text-align:center}
+.gift-recipient[hidden],.gift-reveal[hidden]{display:none}
+.gift-recipient h3,.gift-reveal h3{margin:0 0 8px;color:var(--deep);font-size:22px}
+.gift-recipient p,.gift-reveal p{margin:0 auto 18px;color:var(--muted);font-size:14px}
+.gift-recipient-options{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.recipient-option,.gift-back-button{min-width:145px;border:0;border-radius:999px;padding:12px 24px;font:inherit;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.recipient-option:hover,.gift-back-button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(113,54,80,.15)}
+.mom-option{background:linear-gradient(120deg,#f3c6d5,#e9aabe);color:#713650}
+.mamani-option{background:linear-gradient(120deg,#e7d5ed,#d4bce2);color:#60436f}
+.gift-reveal-art{display:grid;place-items:center;min-height:170px;margin:0 auto 18px;border:1px dashed #d9afc2;border-radius:20px;font-size:64px;letter-spacing:10px}
+.gift-for-mom{background:radial-gradient(circle at 30% 30%,#fff8f1,#f5d6e0 65%,#edc2d2)}
+.gift-for-mamani{background:radial-gradient(circle at 30% 30%,#fffaf1,#e9d9ef 65%,#d9c5e5)}
+.gift-back-button{min-width:0;background:#f1dce5;color:#713650;font-size:13px}
+@media(max-width:520px){.gift-recipient,.gift-reveal{padding:21px 14px}.recipient-option{min-width:125px;padding:11px 18px}}
